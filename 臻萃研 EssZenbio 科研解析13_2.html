@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>臻萃研 EssZenbio - 產品解析與技術壁壘</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+                        serif: ['"Noto Serif TC"', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fdfdfb',
+                            100: '#f9f8f4',
+                            200: '#f0ece1',
+                            300: '#e3d9c7',
+                            400: '#d2c0a5',
+                            500: '#c0a37e',
+                            600: '#b28e62',
+                            700: '#95724e',
+                            800: '#7a5d43',
+                            900: '#634c38',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #fcfbf9;
+            color: #333333;
+            -webkit-font-smoothing: antialiased;
+        }
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(to right, #95724e, #c0a37e);
+        }
+        .content-card {
+            background: #fff;
+            border-radius: 1.25rem;
+            border: 1px solid #f0ece1;
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.03);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        @media (min-width: 768px) {
+            .content-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 16px 32px -5px rgba(149, 114, 78, 0.08);
+            }
+        }
+        .mobile-card {
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid rgba(227, 217, 199, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        @media (min-width: 768px) {
+            .mobile-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 12px 24px -5px rgba(149, 114, 78, 0.08);
+            }
+        }
+        /* Top Navigation Style */
+        .top-nav-container {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            right: 1rem;
+            z-index: 50;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .back-btn {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border: 1px solid #e3d9c7;
+            color: #7a5d43;
+            padding: 0.4rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+        .back-btn:hover {
+            background-color: #f9f8f4;
+            color: #634c38;
+            border-color: #c0a37e;
+        }
+        select.lang-select {
+            appearance: none;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border: 1px solid #e3d9c7;
+            color: #7a5d43;
+            padding: 0.4rem 2rem 0.4rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a5d43' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 0.6rem center;
+            background-size: 1em;
+            transition: all 0.2s;
+        }
+        select.lang-select:focus {
+            outline: none;
+            border-color: #c0a37e;
+            box-shadow: 0 0 0 2px rgba(192, 163, 126, 0.2);
+        }
+    </style>
+</head>
+<body class="transition-colors duration-300">
+
+    <header class="relative py-16 md:py-28 px-5 text-center overflow-hidden bg-brand-50">
+        <!-- Top Navigation (Back Button & Language Selector) -->
+        <div class="top-nav-container">
+            <a href="#" onclick="returnHome(event)" class="back-btn" id="backBtn">
+                <i class="fa-solid fa-house"></i>
+                <span data-i18n="n_home">首頁</span>
+            </a>
+            <select id="langSwitch" class="lang-select">
+                <option value="zh-TW">繁體中文</option>
+                <option value="zh-CN">简体中文</option>
+                <option value="en">English</option>
+                <option value="ja">日本語</option>
+                <option value="ko">한국어</option>
+                <option value="vi">Tiếng Việt</option>
+                <option value="th">ไทย</option>
+            </select>
+        </div>
+
+        <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(#c0a37e 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <div class="max-w-4xl mx-auto relative z-10 mt-6 md:mt-0">
+            <h2 class="text-brand-600 tracking-[0.2em] uppercase text-xs md:text-sm font-semibold mb-3 md:mb-5">EssZenbio</h2>
+            <h1 class="text-3xl md:text-5xl lg:text-6xl font-serif font-bold mb-4 md:mb-6 text-gray-900 leading-tight">
+                <span data-i18n="main_title">臻萃研</span> <br class="md:hidden">
+                <span class="text-gradient block mt-1" data-i18n="sub_title">高階產品矩陣與仿生基底技術解析</span>
+            </h1>
+            <p class="text-sm md:text-xl text-gray-600 font-light tracking-wide max-w-2xl mx-auto" data-i18n="desc_title">
+                從科研提取到精準靶向：不可複製的技術壁壘
+            </p>
+        </div>
+    </header>
+
+    <section class="py-10 md:py-20 px-4 md:px-8 max-w-5xl mx-auto">
+        <div class="content-card p-6 md:p-12 text-left">
+            <div class="text-center md:text-left mb-8">
+                <h3 class="inline-block px-4 py-2 bg-brand-100 text-brand-800 rounded-full text-xs md:text-sm font-bold tracking-wider mb-4" data-i18n="tech_h3">高生物利用率載體技術 (Biomimetic Delivery System)</h3>
+            </div>
+
+            <!-- 科學文獻引言區塊 -->
+            <div class="mb-10 p-5 md:p-8 rounded-2xl border-l-4 border-brand-500 bg-brand-50 shadow-sm">
+                <h4 class="font-bold text-brand-800 mb-3 text-sm md:text-lg flex items-center gap-2">
+                    <span class="text-xl md:text-2xl">🔬</span> <span data-i18n="sci_h4">科學敘事：為何「源」與「潤」必須在使用前一刻才融合？</span>
+                </h4>
+                <div class="text-sm text-gray-700 leading-relaxed space-y-4">
+                    <p data-i18n="sci_p1">
+                        在皮膚科學中，傳統保養品為了將水與油混合在同一個瓶子裡，往往依賴「化學界面活性劑（乳化劑）」。然而，強行破壞脂質結構的化學物質，長期使用會導致角質層受損、引發敏弱與慢性發炎。
+                    </p>
+                    <p data-i18n="sci_p2">
+                        突破傳統化學乳化劑的侷限。保養不應是繁瑣的疊加，而是根據環境與膚況，<strong class="text-brand-700">構築能被肌膚完全識別的仿生載體 (Biomimetic Carrier)。</strong>
+                    </p>
+                    <p data-i18n="sci_p3">
+                        我們堅持將提供水相浸潤通道的 <strong class="text-gray-900">[源]</strong> 與提供脂質重塑的 <strong class="text-gray-900">[潤]</strong> 分開。只有當您在掌心將兩者以 1:1 混合，並滴入高濃度靶向精華，<strong class="text-brand-700">利用體溫與物理性搓揉的瞬間</strong>，才會形成同時包覆親水性與親脂性活性成分的「微乳液 (Microemulsion)」。
+                    </p>
+                    <p data-i18n="sci_p4">
+                        這個瞬間生成的仿生載體，與人體天然的「皮脂膜」組成極度相似，能騙過皮膚的防禦機制，保護脆弱的胜肽訊號不被降解，無阻礙地將高活性精華直送真皮層，實現 <strong class="text-brand-700 font-serif">1+1+1 > 3</strong> 的臨床級生物利用率。
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 text-left text-sm">
+                <div class="flex items-start gap-4 bg-white border border-gray-100 shadow-sm p-5 md:p-6 rounded-2xl hover:border-brand-200 transition-colors">
+                    <div class="text-2xl md:text-3xl flex-shrink-0 mt-1">💧</div>
+                    <div>
+                        <h4 class="font-bold text-gray-900 mb-1.5" data-i18n="f1_title">仿生基底構築</h4>
+                        <p class="text-gray-600 leading-relaxed text-xs md:text-[13px]" data-i18n="f1_desc">以 [源] AQUA (水相) 與 [潤] OLEA (油相) 1:1 構建完美仿生皮脂膜，瞬間柔軟角質。</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 bg-white border border-gray-100 shadow-sm p-5 md:p-6 rounded-2xl hover:border-brand-200 transition-colors">
+                    <div class="text-2xl md:text-3xl flex-shrink-0 mt-1">🧬</div>
+                    <div>
+                        <h4 class="font-bold text-gray-900 mb-1.5" data-i18n="f2_title">活性靶向精準滴入</h4>
+                        <p class="text-gray-600 leading-relaxed text-xs md:text-[13px]" data-i18n="f2_desc">依據 本公司 AI 檢測數據 提供參考 並可按個人 需求，滴入高純度 [丰]、[澤]、[炁]、[蘊] 活性精華。</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 bg-white border border-gray-100 shadow-sm p-5 md:p-6 rounded-2xl hover:border-brand-200 transition-colors">
+                    <div class="text-2xl md:text-3xl flex-shrink-0 mt-1">🤲</div>
+                    <div>
+                        <h4 class="font-bold text-gray-900 mb-1.5" data-i18n="f3_title">物理微乳化破壁</h4>
+                        <p class="text-gray-600 leading-relaxed text-xs md:text-[13px]" data-i18n="f3_desc">利用掌心溫度的物理性摩擦，瞬間形成微乳液載體。</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 bg-white border border-gray-100 shadow-sm p-5 md:p-6 rounded-2xl hover:border-brand-200 transition-colors">
+                    <div class="text-2xl md:text-3xl flex-shrink-0 mt-1">✨</div>
+                    <div>
+                        <h4 class="font-bold text-gray-900 mb-1.5" data-i18n="f4_title">高效直達真皮層</h4>
+                        <p class="text-gray-600 leading-relaxed text-xs md:text-[13px]" data-i18n="f4_desc">避開厚重化學乳化劑阻礙，使專利萃取成分使命必達直送肌底。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 text-center">
+                <span class="text-brand-600 font-serif text-xs md:text-sm font-semibold tracking-wider" data-i18n="core_ritual_title">✦ 核心儀式：油水物理性乳化技術 ✦</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-10 md:py-20 px-4 md:px-8 max-w-6xl mx-auto">
+        <div class="mb-8 md:mb-12 text-center md:text-left">
+            <h2 class="text-xl md:text-3xl font-serif font-bold text-gray-900 mb-2" data-i18n="p1_h2">壹、 建立技術壁壘：分子級精密轉化</h2>
+            <h3 class="text-sm md:text-lg text-brand-600 font-medium tracking-wide mb-3 md:mb-4" data-i18n="p1_h3">Technology Pillar : 突破傳統植萃極限</h3>
+            <p class="text-xs md:text-base text-gray-600 leading-relaxed max-w-3xl mx-auto md:mx-0" data-i18n="p1_desc">
+                臻萃研的核心競爭力在於高階「精準萃取與轉化技術」。我們解決了醫美與化妝品產業長久以來的痛點：大分子無法吸收、高活性易致敏。確保每一滴成分皆具備極高純度、精準滲透與臨床級生物利用率。
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8">
+            <!-- Barrier 01 -->
+            <div class="mobile-card bg-white p-6 md:p-8 flex flex-col h-full relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-brand-50 rounded-bl-full -z-10 opacity-60"></div>
+                
+                <div class="text-brand-600 font-bold mb-3 text-[10px] md:text-xs tracking-widest uppercase" data-i18n="b1_label">技術壁壘 01</div>
+                <h4 class="text-lg md:text-xl font-serif font-bold text-gray-900 mb-4 pb-4 border-b border-gray-100" data-i18n="b1_title">人參皂苷精密水解轉化 (CK)</h4>
+                <div class="flex gap-2 mb-4 md:mb-5 flex-wrap">
+                    <span class="px-3 py-1 bg-brand-50 text-brand-700 border border-brand-100 rounded-full text-[10px] md:text-xs font-medium" data-i18n="b1_tag1">分子量極小化 <span class="font-serif">622 Da</span></span>
+                    <span class="px-3 py-1 bg-gray-50 text-gray-600 border border-gray-200 rounded-full text-[10px] md:text-xs font-medium" data-i18n="b1_tag2">黃金轉化濃度 <span class="font-serif">1.28 mg/g</span></span>
+                </div>
+                <p class="text-[13px] md:text-sm text-gray-700 leading-relaxed mb-6 flex-grow" data-i18n="b1_p">
+                    <strong class="text-gray-900">定向酵素切割：突破吸收極限</strong><br>
+                    傳統人參皂苷分子量龐大，塗抹僅能停留在表皮。臻萃研透過定向酵素水解技術，將大分子精準切割為極微小的 Compound K (CK)。我們達成了具備優異臨床有效性的黃金轉化率，建立極高仿製門檻：
+                </p>
+                <div class="bg-gray-50/80 border border-gray-100 p-4 md:p-5 rounded-2xl mt-auto">
+                    <h5 class="font-bold text-brand-800 text-[12px] md:text-sm mb-3" data-i18n="b1_h5">CK 皂苷臨床靶向與實證功效</h5>
+                    <ul class="text-[11px] md:text-[13px] text-gray-700 space-y-0 divide-y divide-gray-200/60 list-none">
+                        <li class="py-2.5 first:pt-0 last:pb-0 leading-relaxed" data-i18n="b1_l1"><strong class="text-gray-800">第一型膠原蛋白管理：</strong>靶向活化纖維母細胞，顯著減少皺紋深度，恢復基底回彈力。</li>
+                        <li class="py-2.5 first:pt-0 last:pb-0 leading-relaxed" data-i18n="b1_l2"><strong class="text-gray-800">內源性玻尿酸自體生成：</strong>精準上調表皮細胞 HAS2 基因表現，由內而外增加含水量。</li>
+                        <li class="py-2.5 first:pt-0 last:pb-0 leading-relaxed" data-i18n="b1_l3"><strong class="text-gray-800">酪氨酸酶源頭抑制：</strong>降低 Tyrosinase 活性，阻斷黑色素合成路徑。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Barrier 02 -->
+            <div class="mobile-card bg-white p-6 md:p-8 flex flex-col h-full relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-brand-50 rounded-bl-full -z-10 opacity-60"></div>
+                
+                <div class="text-brand-600 font-bold mb-3 text-[10px] md:text-xs tracking-widest uppercase" data-i18n="b2_label">技術壁壘 02</div>
+                <h4 class="text-lg md:text-xl font-serif font-bold text-gray-900 mb-4 pb-4 border-b border-gray-100" data-i18n="b2_title">蜂王漿蛋白去敏與微分子化</h4>
+                <div class="flex gap-2 mb-4 md:mb-5 flex-wrap">
+                    <span class="px-3 py-1 bg-brand-50 text-brand-700 border border-brand-100 rounded-full text-[10px] md:text-xs font-medium" data-i18n="b2_tag1">微分子化 <span class="font-serif">< 3000 Da</span></span>
+                    <span class="px-3 py-1 bg-gray-50 text-gray-600 border border-gray-200 rounded-full text-[10px] md:text-xs font-medium" data-i18n="b2_tag2">去敏胜肽與 10-HDA 技術</span>
+                </div>
+                <p class="text-[13px] md:text-sm text-gray-700 leading-relaxed mb-6 flex-grow" data-i18n="b2_p">
+                    天然蜂王漿極具營養價值，但巨量蛋白難以吸收且易引發過敏，是業界痛點。<br><br>
+                    🛡️ <strong class="text-gray-900">專研水解去敏化：</strong>利用高倍數酵素切斷過敏原，極敏弱肌也能使用。<br>
+                    🚀 <strong class="text-gray-900">短鏈胜肽剪裁：</strong>巨量蛋白被精準剪裁為可輕易穿透脂質的極微分子胜肽。
+                </p>
+                <div class="bg-gray-50/80 border border-gray-100 p-4 md:p-5 rounded-2xl mt-auto">
+                    <h5 class="font-bold text-brand-800 text-[12px] md:text-sm mb-3" data-i18n="b2_h5">核心活性物質：王漿酸 (10-HDA)</h5>
+                    <ul class="text-[11px] md:text-[13px] text-gray-700 space-y-0 divide-y divide-gray-200/60 list-none">
+                        <li class="py-2.5 first:pt-0 last:pb-0 leading-relaxed" data-i18n="b2_l1"><strong class="text-gray-800">纖維母細胞靶點：</strong>促進分泌轉化生長因子強效刺激膠原新生。</li>
+                        <li class="py-2.5 first:pt-0 last:pb-0 leading-relaxed" data-i18n="b2_l2"><strong class="text-gray-800">屏障重塑靶點：</strong>上調絲聚蛋白 (Filaggrin) 表現，大幅強化保濕力。</li>
+                        <li class="py-2.5 first:pt-0 last:pb-0 leading-relaxed" data-i18n="b2_l3"><strong class="text-gray-800">廣譜抗菌：</strong>對引發痘痘的痤瘡丙酸桿菌具備優異抑制作用。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Barrier 03 -->
+            <div class="mobile-card bg-white p-6 md:p-8 flex flex-col h-full relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-brand-50 rounded-bl-full -z-10 opacity-60"></div>
+                
+                <div class="text-brand-600 font-bold mb-3 text-[10px] md:text-xs tracking-widest uppercase" data-i18n="b3_label">技術壁壘 03</div>
+                <h4 class="text-lg md:text-xl font-serif font-bold text-gray-900 mb-4 pb-4 border-b border-gray-100" data-i18n="b3_title">沙棘脂質重構與雙相適應性</h4>
+                <div class="flex gap-2 mb-4 md:mb-5 flex-wrap">
+                    <span class="px-3 py-1 bg-brand-50 text-brand-700 border border-brand-100 rounded-full text-[10px] md:text-xs font-medium" data-i18n="b3_tag1">Omega-7 仿生修復機制</span>
+                </div>
+                <p class="text-[13px] md:text-sm text-gray-700 leading-relaxed mb-6 flex-grow" data-i18n="b3_p">
+                    <strong class="text-gray-900">皮脂膜同源脂質：</strong>沙棘果蘊含罕見的 Ω-7 (棕櫚油酸)，結構與原生皮脂高度重合，無縫接軌修護受損屏障。<br><br>
+                    <strong class="text-gray-900">水油雙相高利用率：</strong>同時具備親水性（維生素C、類黃酮）與親脂性（Ω-7）。
+                </p>
+                <div class="bg-gray-50/80 border border-gray-100 p-4 md:p-5 rounded-2xl mt-auto">
+                    <ul class="text-[11px] md:text-[13px] text-gray-700 space-y-0 divide-y divide-gray-200/60 list-none">
+                        <li class="py-2.5 first:pt-0 last:pb-0 leading-relaxed" data-i18n="b3_l1"><strong class="text-gray-800">完美契合雙導系統：</strong>親水多酚融入水相抗氧化，親脂 Ω-7 融入油相修護脂質，將生物利用率推向極限。</li>
+                        <li class="py-2.5 first:pt-0 last:pb-0 leading-relaxed" data-i18n="b3_l2"><strong class="text-gray-800">膠原協同：</strong>豐富維生素C作為膠原生成的關鍵輔酶，聯合抗擊 MMPs 降解酵素。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pillar 2: Base (Mobile Cards) -->
+    <section class="py-10 md:py-24 px-4 md:px-8 max-w-7xl mx-auto bg-brand-50/40 md:rounded-[2.5rem]">
+        <div class="mb-8 md:mb-12 text-center max-w-3xl mx-auto">
+            <h2 class="text-xl md:text-3xl font-serif font-bold text-gray-900 mb-2" data-i18n="p2_h2">貳、 必備基底：油水雙引領</h2>
+            <h3 class="text-sm md:text-lg text-brand-600 font-medium tracking-wide mb-3" data-i18n="p2_h3">開啟通道與仿生防禦</h3>
+            <p class="text-xs md:text-base text-gray-600 leading-relaxed px-2" data-i18n="p2_desc">
+                這是所有保養流程的起點，摒棄傳統增稠劑。由「源」提供水相浸潤通道，由「潤」提供油相雙層鎖水。
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 max-w-5xl mx-auto">
+            <!-- AQUA -->
+            <div class="mobile-card bg-white flex flex-col overflow-hidden group">
+                <!-- Modified to aspect-square -->
+                <div class="aspect-square w-full overflow-hidden bg-gray-100 border-b border-gray-100 flex-shrink-0">
+                    <!-- Updated placeholder dimensions to 800x800 for 1:1 ratio fallback -->
+                    <img src="源1.jpg" alt="[源] AQUA" class="w-full h-full object-cover transition-transform duration-700 md:group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/800x800/e3d9c7/634c38?text=AQUA';">
+                </div>
+                <div class="p-6 md:p-8 flex-grow flex flex-col">
+                    <h4 class="text-xl md:text-2xl font-serif font-bold text-gray-900 mb-3" data-i18n="a_title">[源] AQUA 前導精華液</h4>
+                    <div class="mb-5">
+                        <span class="inline-block px-3 py-1 bg-blue-50 text-blue-700 border border-blue-100 text-[10px] md:text-xs font-medium rounded-full" data-i18n="a_tag">仿生啟動技術</span>
+                    </div>
+                    <div class="flex flex-col gap-3 text-[12px] md:text-[14px] text-gray-700 leading-relaxed">
+                        <p class="bg-gray-50/80 p-3 md:p-4 rounded-xl border border-gray-100" data-i18n="a_p1"><strong class="text-gray-900">機制靶點：</strong>瞬間柔軟角質，開啟補水通道。作為高生物相容的水相載體，負責搭載後續水溶性成分引領深層滲透。</p>
+                        <p class="bg-gray-50/80 p-3 md:p-4 rounded-xl border border-gray-100" data-i18n="a_p2"><strong class="text-gray-900">科學成分：</strong>微分子玻尿酸、AQUALANCE 鎖水因子、甘草精粹。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OLEA -->
+            <div class="mobile-card bg-white flex flex-col overflow-hidden group">
+                <!-- Modified to aspect-square -->
+                <div class="aspect-square w-full overflow-hidden bg-gray-100 border-b border-gray-100 flex-shrink-0">
+                    <img src="潤1.jpg" alt="[潤] OLEA" class="w-full h-full object-cover transition-transform duration-700 md:group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/800x800/e3d9c7/634c38?text=OLEA';">
+                </div>
+                <div class="p-6 md:p-8 flex-grow flex flex-col">
+                    <h4 class="text-xl md:text-2xl font-serif font-bold text-gray-900 mb-3" data-i18n="o_title">[潤] OLEA 前導精華油</h4>
+                    <div class="mb-5">
+                        <span class="inline-block px-3 py-1 bg-yellow-50 text-yellow-700 border border-yellow-100 text-[10px] md:text-xs font-medium rounded-full" data-i18n="o_tag">仿生重塑技術</span>
+                    </div>
+                    <div class="flex flex-col gap-3 text-[12px] md:text-[14px] text-gray-700 leading-relaxed">
+                        <p class="bg-gray-50/80 p-3 md:p-4 rounded-xl border border-gray-100" data-i18n="o_p1"><strong class="text-gray-900">機制靶點：</strong>精準模擬天然皮脂，填補角質間隙。作為「油相載體」包覆脂溶性活性物，並在肌膚表面形成防禦層封存營養。</p>
+                        <p class="bg-gray-50/80 p-3 md:p-4 rounded-xl border border-gray-100" data-i18n="o_p2"><strong class="text-gray-900">科學成分：</strong>原生橄欖油、神經醯胺 (Ceramides)。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-8 md:mt-12 text-center px-4">
+            <p class="inline-block w-full md:w-auto px-5 py-2.5 md:px-6 md:py-3 bg-brand-100 text-brand-800 rounded-xl text-xs md:text-sm font-serif font-medium shadow-sm" data-i18n="p2_bottom">
+                核心基底：1:1 的仿生平衡 &nbsp;✦&nbsp; 模擬皮脂膜關鍵結構
+            </p>
+        </div>
+    </section>
+
+    <!-- Pillar 3: Serums -->
+    <section class="py-10 md:py-20 px-4 md:px-8 max-w-6xl mx-auto">
+        <div class="mb-8 md:mb-12 text-center md:text-left">
+            <h2 class="text-xl md:text-3xl font-serif font-bold text-gray-900 mb-2" data-i18n="p3_h2">參、 萃取活性精華：靶向導入分析</h2>
+            <h3 class="text-sm md:text-lg text-brand-600 font-medium tracking-wide mb-3" data-i18n="p3_h3">精準應對各類膚況的高階調配</h3>
+            <p class="text-xs md:text-base text-gray-600 leading-relaxed max-w-3xl" data-i18n="p3_desc">
+                在健康仿生基底上，加入 1-2 滴純度極高的功效精華，發揮 1+1+1 > 3 的靶向修護加乘效果。
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
+            
+            <!-- PLENA -->
+            <div class="mobile-card bg-white flex flex-col h-full group overflow-hidden">
+                <!-- Modified to aspect-square -->
+                <div class="aspect-square w-full overflow-hidden bg-gray-50 flex-shrink-0 border-b border-gray-100">
+                    <img src="丰1.jpg" alt="[丰] PLENA" class="w-full h-full object-cover transition-transform duration-700 md:group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/800x800/e3d9c7/634c38?text=PLENA';">
+                </div>
+                <div class="p-6 md:p-8 flex-grow">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="text-lg md:text-xl text-brand-600 font-serif">✦</span>
+                        <h4 class="text-lg md:text-xl font-bold text-gray-900" data-i18n="p_title">[丰] PLENA 蜜潤精華露</h4>
+                    </div>
+                    <div class="flex gap-2 mb-4 flex-wrap">
+                        <span class="px-3 py-1 bg-brand-50 text-brand-700 rounded-full text-[10px] md:text-xs border border-brand-100 font-medium" data-i18n="p_tag1">修護 / 提亮</span>
+                        <span class="px-3 py-1 bg-gray-50 text-gray-600 rounded-full text-[10px] md:text-xs border border-gray-200 font-medium" data-i18n="p_tag2">結構性修護</span>
+                    </div>
+                    <h5 class="font-bold text-gray-800 text-[13px] md:text-[15px] mb-2" data-i18n="p_h5">醫美級去敏修護與透亮</h5>
+                    <p class="text-[12px] md:text-sm text-gray-600 mb-5 leading-relaxed" data-i18n="p_desc">針對環境壓力與疲憊導致的屏障受損，進行深層結構性補給，強效改善發炎與暗沈。</p>
+                    <div class="flex flex-col text-[11px] md:text-[13px] text-gray-700 leading-relaxed bg-gray-50/80 border border-gray-100 p-4 md:p-5 rounded-2xl divide-y divide-gray-200/60">
+                        <p class="py-2.5 first:pt-0 last:pb-0" data-i18n="p_l1"><strong class="text-gray-900">精粹成分：</strong>蜂王漿水解胜肽、全效沙棘果萃取、三效緊緻修護因子。</p>
+                        <p class="py-2.5 first:pt-0 last:pb-0" data-i18n="p_l2"><strong class="text-gray-900">獨家競爭力：</strong>利用極致溫和酵素切斷致敏醣基，解決敏感肌痛點。10-HDA 靶向刺激膠原合成。</p>
+                        <p class="py-2.5 first:pt-0 last:pb-0" data-i18n="p_l3"><strong class="text-gray-900">乳化機制：</strong>微分子胜肽在水油雙載體的包覆下，精準消退疲憊炎症。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROSIDA -->
+            <div class="mobile-card bg-white flex flex-col h-full group overflow-hidden">
+                <!-- Modified to aspect-square -->
+                <div class="aspect-square w-full overflow-hidden bg-gray-50 flex-shrink-0 border-b border-gray-100">
+                    <img src="澤1.jpg" alt="[澤] ROSIDA" class="w-full h-full object-cover transition-transform duration-700 md:group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/800x800/e3d9c7/634c38?text=ROSIDA';">
+                </div>
+                <div class="p-6 md:p-8 flex-grow">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="text-lg md:text-xl text-brand-600 font-serif">✦</span>
+                        <h4 class="text-lg md:text-xl font-bold text-gray-900" data-i18n="r_title">[澤] ROSIDA 水漾精華露</h4>
+                    </div>
+                    <div class="flex gap-2 mb-4 flex-wrap">
+                        <span class="px-3 py-1 bg-brand-50 text-brand-700 rounded-full text-[10px] md:text-xs border border-brand-100 font-medium" data-i18n="r_tag1">亮白 / 澄淨</span>
+                        <span class="px-3 py-1 bg-gray-50 text-gray-600 rounded-full text-[10px] md:text-xs border border-gray-200 font-medium" data-i18n="r_tag2">淨白導航與水油平衡</span>
+                    </div>
+                    <h5 class="font-bold text-gray-800 text-[13px] md:text-[15px] mb-2" data-i18n="r_h5">突破美白致敏的雙效防禦</h5>
+                    <p class="text-[12px] md:text-sm text-gray-600 mb-5 leading-relaxed" data-i18n="r_desc">針對暗沈與屏障脆弱並存的亞洲膚況，提供「淨白+修護」不衝突的高效特調。</p>
+                    <div class="flex flex-col text-[11px] md:text-[13px] text-gray-700 leading-relaxed bg-gray-50/80 border border-gray-100 p-4 md:p-5 rounded-2xl divide-y divide-gray-200/60">
+                        <p class="py-2.5 first:pt-0 last:pb-0" data-i18n="r_l1"><strong class="text-gray-900">專利成分：</strong>傳明酸、水解蜂王漿微分子胜肽、水漾平衡因子。</p>
+                        <p class="py-2.5 first:pt-0 last:pb-0" data-i18n="r_l2"><strong class="text-gray-900">獨家競爭力：</strong>微分子胜肽提供營養，在傳明酸阻斷黑色素的同時，同步進行細胞級修復。</p>
+                        <p class="py-2.5 first:pt-0 last:pb-0" data-i18n="r_l3"><strong class="text-gray-900">乳化機制：</strong>與 [潤] 的神經醯胺結合修護角質層，使傳明酸溫和精準防禦暗沈。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Qi -->
+            <div class="mobile-card bg-white flex flex-col h-full group overflow-hidden">
+                <!-- Modified to aspect-square -->
+                <div class="aspect-square w-full overflow-hidden bg-gray-50 flex-shrink-0 border-b border-gray-100">
+                    <img src="炁1.jpg" alt="[炁] Qi" class="w-full h-full object-cover transition-transform duration-700 md:group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/800x800/e3d9c7/634c38?text=Qi';">
+                </div>
+                <div class="p-6 md:p-8 flex-grow">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="text-lg md:text-xl text-brand-600 font-serif">✦</span>
+                        <h4 class="text-lg md:text-xl font-bold text-gray-900" data-i18n="q_title">[炁] Qi 臻萃精華露</h4>
+                    </div>
+                    <div class="flex gap-2 mb-4 flex-wrap">
+                        <span class="px-3 py-1 bg-brand-50 text-brand-700 rounded-full text-[10px] md:text-xs border border-brand-100 font-medium" data-i18n="q_tag1">緊緻 / 撫紋</span>
+                        <span class="px-3 py-1 bg-gray-50 text-gray-600 rounded-full text-[10px] md:text-xs border border-gray-200 font-medium" data-i18n="q_tag2">旗艦抗老貢獻</span>
+                    </div>
+                    <h5 class="font-bold text-gray-800 text-[13px] md:text-[15px] mb-2" data-i18n="q_h5">真皮層修護雷達與時光逆轉</h5>
+                    <p class="text-[12px] md:text-sm text-gray-600 mb-5 leading-relaxed" data-i18n="q_desc">延緩熟齡老化、強化基底彈韌度，結合草本頂尖萃取與現代胜肽醫學的顛峰之作。</p>
+                    <div class="flex flex-col text-[11px] md:text-[13px] text-gray-700 leading-relaxed bg-gray-50/80 border border-gray-100 p-4 md:p-5 rounded-2xl divide-y divide-gray-200/60">
+                        <p class="py-2.5 first:pt-0 last:pb-0" data-i18n="q_l1"><strong class="text-gray-900">精萃成分：</strong>水解人參皂苷精華、專利 Matrixyl 五胜肽、積雪草。</p>
+                        <p class="py-2.5 first:pt-0 last:pb-0" data-i18n="q_l2"><strong class="text-gray-900">獨家競爭力：</strong>高轉化 CK 皂苷直接上調 HAS2 生成玻尿酸。五胜肽靶向強化真皮表皮連接處 (DEJ)。</p>
+                        <p class="py-2.5 first:pt-0 last:pb-0" data-i18n="q_l3"><strong class="text-gray-900">乳化機制：</strong>油相基底精準保護脆弱胜肽訊號，順利抵達真皮層，由內而外撐起皺紋。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AUREA -->
+            <div class="mobile-card bg-white flex flex-col h-full group overflow-hidden">
+                <!-- Modified to aspect-square -->
+                <div class="aspect-square w-full overflow-hidden bg-gray-50 flex-shrink-0 border-b border-gray-100">
+                    <img src="蘊1.jpg" alt="[蘊] AUREA" class="w-full h-full object-cover transition-transform duration-700 md:group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/800x800/e3d9c7/634c38?text=AUREA';">
+                </div>
+                <div class="p-6 md:p-8 flex-grow">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="text-lg md:text-xl text-brand-600 font-serif">✦</span>
+                        <h4 class="text-lg md:text-xl font-bold text-gray-900" data-i18n="u_title">[蘊] AUREA 鎏光潤澤精華油</h4>
+                    </div>
+                    <div class="flex gap-2 mb-4 flex-wrap">
+                        <span class="px-3 py-1 bg-brand-50 text-brand-700 rounded-full text-[10px] md:text-xs border border-brand-100 font-medium" data-i18n="u_tag1">極潤 / 修護</span>
+                        <span class="px-3 py-1 bg-gray-50 text-gray-600 rounded-full text-[10px] md:text-xs border border-gray-200 font-medium" data-i18n="u_tag2">琥珀級脂質封存</span>
+                    </div>
+                    <h5 class="font-bold text-gray-800 text-[13px] md:text-[15px] mb-2" data-i18n="u_h5">深度脂質補給與屏障重塑</h5>
+                    <p class="text-[12px] md:text-sm text-gray-600 mb-5 leading-relaxed" data-i18n="u_desc">針對醫美術後、極乾與熟齡肌，提供最深層的結構性皮脂膜重建工程。</p>
+                    <div class="flex flex-col text-[11px] md:text-[13px] text-gray-700 leading-relaxed bg-gray-50/80 border border-gray-100 p-4 md:p-5 rounded-2xl divide-y divide-gray-200/60">
+                        <p class="py-2.5 first:pt-0 last:pb-0" data-i18n="u_l1"><strong class="text-gray-900">精萃成分：</strong>沙棘果油 (全果 Ω-7)、植物固醇 (Phytosterols)、神經醯胺。</p>
+                        <p class="py-2.5 first:pt-0 last:pb-0" data-i18n="u_l2"><strong class="text-gray-900">獨家競爭力：</strong>神經醯胺抓水，植物固醇穩定雙層膜，Ω-7 提供抗老底物，完全模擬複合脂質。</p>
+                        <p class="py-2.5 first:pt-0 last:pb-0" data-i18n="u_l3"><strong class="text-gray-900">乳化機制：</strong>與 [潤] 協同作用，在表皮形成微光屏障，完美封存脂質與水分。</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Ritual -->
+    <section class="py-10 md:py-20 px-4 md:px-8 max-w-7xl mx-auto">
+        <div class="bg-brand-800 text-white rounded-3xl md:rounded-[2rem] p-6 md:p-16 relative overflow-hidden shadow-xl">
+            <div class="absolute inset-0 opacity-10" style="background-image: repeating-linear-gradient(45deg, #ffffff 0px, #ffffff 2px, transparent 2px, transparent 8px);"></div>
+            <div class="relative z-10">
+                <div class="text-left md:text-center mb-8 md:mb-14">
+                    <h2 class="text-2xl md:text-4xl font-serif font-bold mb-3 md:mb-4" data-i18n="ritual_h2">專業使用儀式</h2>
+                    <p class="text-sm md:text-xl text-brand-100 max-w-3xl mx-auto leading-relaxed" data-i18n="ritual_desc">
+                        摒棄化學增稠，將產品的主導權交還給消費者，<br class="hidden md:block">
+                        達成 1+1+1 > 3 的極致生物利用率。
+                    </p>
+                </div>
+
+                <div class="mb-10 md:mb-14 max-w-4xl mx-auto rounded-2xl overflow-hidden shadow-2xl border border-white/20 bg-black/20">
+                    <video id="ritualVideo" class="w-full h-auto aspect-video object-cover" controls autoplay muted loop playsinline>
+                        <source src="按摩.mp4" type="video/mp4">
+                        您的瀏覽器不支援影片播放。
+                    </video>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8 relative">
+                    <div class="bg-white/5 backdrop-blur-md rounded-2xl p-6 md:p-8 border border-white/10 hover:bg-white/10 transition-all relative overflow-hidden group">
+                        <div class="absolute -right-2 -bottom-4 text-[100px] md:text-[120px] font-serif font-bold text-white/5 group-hover:text-white/10 transition-colors leading-none select-none">1</div>
+                        <div class="relative z-10">
+                            <div class="inline-block px-3 py-1 bg-brand-500/20 text-brand-200 border border-brand-400/30 rounded-full text-[10px] md:text-xs font-bold tracking-widest mb-4" data-i18n="s1_title">STEP 1 - 取量</div>
+                            <p class="text-[13px] md:text-base text-gray-100 leading-relaxed" data-i18n="s1_desc">於掌心倒入適量 [源] 與 [潤]，基本油水比例 1:1，建立仿生載體。</p>
+                        </div>
+                    </div>
+                    <div class="bg-white/5 backdrop-blur-md rounded-2xl p-6 md:p-8 border border-white/10 hover:bg-white/10 transition-all relative overflow-hidden group">
+                        <div class="absolute -right-2 -bottom-4 text-[100px] md:text-[120px] font-serif font-bold text-white/5 group-hover:text-white/10 transition-colors leading-none select-none">2</div>
+                        <div class="relative z-10">
+                            <div class="inline-block px-3 py-1 bg-brand-500/20 text-brand-200 border border-brand-400/30 rounded-full text-[10px] md:text-xs font-bold tracking-widest mb-4" data-i18n="s2_title">STEP 2 - 加乘</div>
+                            <p class="text-[13px] md:text-base text-gray-100 leading-relaxed" data-i18n="s2_desc">根據膚況或個人保養需求，加入 1–2 滴高濃度靶向活性精華。</p>
+                        </div>
+                    </div>
+                    <div class="bg-white/5 backdrop-blur-md rounded-2xl p-6 md:p-8 border border-white/10 hover:bg-white/10 transition-all relative overflow-hidden group">
+                        <div class="absolute -right-2 -bottom-4 text-[100px] md:text-[120px] font-serif font-bold text-white/5 group-hover:text-white/10 transition-colors leading-none select-none">3</div>
+                        <div class="relative z-10">
+                            <div class="inline-block px-3 py-1 bg-brand-500/20 text-brand-200 border border-brand-400/30 rounded-full text-[10px] md:text-xs font-bold tracking-widest mb-4" data-i18n="s3_title">STEP 3 - 乳化</div>
+                            <p class="text-[13px] md:text-base text-gray-100 leading-relaxed" data-i18n="s3_desc">雙手合十搓揉，利用掌心溫度與物理性摩擦使油水瞬間微乳化。</p>
+                        </div>
+                    </div>
+                    <div class="bg-white/5 backdrop-blur-md rounded-2xl p-6 md:p-8 border border-white/10 hover:bg-white/10 transition-all relative overflow-hidden group">
+                        <div class="absolute -right-2 -bottom-4 text-[100px] md:text-[120px] font-serif font-bold text-white/5 group-hover:text-white/10 transition-colors leading-none select-none">4</div>
+                        <div class="relative z-10">
+                            <div class="inline-block px-3 py-1 bg-brand-500/20 text-brand-200 border border-brand-400/30 rounded-full text-[10px] md:text-xs font-bold tracking-widest mb-4" data-i18n="s4_title">STEP 4 - 敷按</div>
+                            <p class="text-[13px] md:text-base text-gray-100 leading-relaxed" data-i18n="s4_desc">輕壓於臉部，感受仿生載體保護下的活性胜肽無阻礙層層滲透。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 md:py-16 px-6 bg-white border-t border-gray-200 mt-8">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10">
+            
+            <div class="bg-gray-50 p-5 md:p-8 rounded-2xl">
+                <h4 class="text-brand-800 text-sm md:text-lg font-bold mb-2 md:mb-3 flex items-center gap-2">
+                    <span class="text-xl md:text-2xl">📄</span> <span data-i18n="ft_1_title">產品屬性與宣稱聲明</span>
+                </h4>
+                <p class="text-[11px] md:text-sm text-gray-500 leading-relaxed" data-i18n="ft_1_desc">
+                    本系列產品依據法規分類為「一般化妝品」，僅供日常皮膚保養。提及之核心成分機轉係基於科學文獻與數據，供參閱護膚潛力。
+                </p>
+            </div>
+
+            <div class="bg-gray-50 p-5 md:p-8 rounded-2xl">
+                <h4 class="text-brand-800 text-sm md:text-lg font-bold mb-2 md:mb-3 flex items-center gap-2">
+                    <span class="text-xl md:text-2xl">🧪</span> <span data-i18n="ft_2_title">國際認證與製造保障</span>
+                </h4>
+                <p class="text-[11px] md:text-sm text-gray-500 leading-relaxed" data-i18n="ft_2_desc">
+                    由 ISO 22716 / GMP 國際認證廠生產。與經濟部嘉義產業創新研發中心合作，確保從源頭萃取至終端產品具備極高穩定性。
+                </p>
+            </div>
+
+            <div class="bg-gray-50 p-5 md:p-8 rounded-2xl">
+                <h4 class="text-brand-800 text-sm md:text-lg font-bold mb-2 md:mb-3 flex items-center gap-2">
+                    <span class="text-xl md:text-2xl">🛡️</span> <span data-i18n="ft_3_title">合規宣告與品質承諾</span>
+                </h4>
+                <p class="text-[11px] md:text-sm text-gray-500 leading-relaxed" data-i18n="ft_3_desc">
+                    雖採用高階去敏技術，仍建議首次使用於耳後進行測試。避開開放性傷口並存放於陰涼處，以維持活性胜肽與酵素效能。
+                </p>
+            </div>
+
+        </div>
+        
+        <!-- 合作標誌與認證標章區塊 -->
+        <div class="mt-12 md:mt-20 pt-8 md:pt-10 border-t border-gray-100 flex flex-col md:flex-row justify-center items-center gap-8 md:gap-14 max-w-5xl mx-auto">
+            <!-- 合作單位 Logo -->
+            <img src="logo.png" alt="經濟部嘉義產業創新研發中心" class="h-10 md:h-12 w-auto object-contain mix-blend-multiply" onerror="this.style.display='none'">
+            
+            <!-- 分隔線 (桌機版顯示) -->
+            <div class="hidden md:block h-12 w-px bg-gray-200"></div>
+
+            <!-- 認證標章 -->
+            <div class="flex items-center gap-6 md:gap-10">
+                <img src="ISO 22716.jpg" alt="ISO 22716" class="h-14 md:h-16 w-auto object-contain mix-blend-multiply" onerror="this.style.display='none'">
+                <img src="綠色工廠.jpg" alt="綠色工廠" class="h-14 md:h-16 w-auto object-contain mix-blend-multiply rounded-full" onerror="this.style.display='none'">
+                <img src="環保.jpg" alt="環保標章" class="h-14 md:h-16 w-auto object-contain mix-blend-multiply rounded-lg" onerror="this.style.display='none'">
+            </div>
+        </div>
+
+        <div class="mt-10 md:mt-12 text-center text-[10px] md:text-sm text-gray-400 font-serif tracking-widest leading-loose" data-i18n="ft_copy">
+            EssZenbio 臻萃研 <br>
+            高階科研萃取 × 仿生保養美學
+        </div>
+    </footer>
+
+    <!-- Translations Script -->
+    <script>
+        const translations = {
+            "zh-TW": {
+                main_title: "臻萃研",
+                sub_title: "高階產品矩陣與仿生基底技術解析",
+                desc_title: "從科研提取到精準靶向：不可複製的技術壁壘",
+                n_home: "首頁",
+                tech_h3: "高生物利用率載體技術 (Biomimetic Delivery System)",
+                sci_h4: "科學敘事：為何「源」與「潤」必須在使用前一刻才融合？",
+                sci_p1: "在皮膚科學中，傳統保養品為了將水與油混合在同一個瓶子裡，往往依賴「化學界面活性劑（乳化劑）」。然而，強行破壞脂質結構的化學物質，長期使用會導致角質層受損、引發敏弱與慢性發炎。",
+                sci_p2: "突破傳統化學乳化劑的侷限。保養不應是繁瑣的疊加，而是根據環境與膚況，<strong class='text-brand-700'>構築能被肌膚完全識別的仿生載體 (Biomimetic Carrier)。</strong>",
+                sci_p3: "我們堅持將提供水相浸潤通道的 <strong class='text-gray-900'>[源]</strong> 與提供脂質重塑的 <strong class='text-gray-900'>[潤]</strong> 分開。只有當您在掌心將兩者以 1:1 混合，並滴入高濃度靶向精華，<strong class='text-brand-700'>利用體溫與物理性搓揉的瞬間</strong>，才會形成同時包覆親水性與親脂性活性成分的「微乳液 (Microemulsion)」。",
+                sci_p4: "這個瞬間生成的仿生載體，與人體天然的「皮脂膜」組成極度相似，能騙過皮膚的防禦機制，保護脆弱的胜肽訊號不被降解，無阻礙地將高活性精華直送真皮層，實現 <strong class='text-brand-700 font-serif'>1+1+1 > 3</strong> 的臨床級生物利用率。",
+                f1_title: "仿生基底構築",
+                f1_desc: "以 [源] AQUA (水相) 與 [潤] OLEA (油相) 1:1 構建完美仿生皮脂膜，瞬間柔軟角質。",
+                f2_title: "活性靶向精準滴入",
+                f2_desc: "依據 本公司 AI 檢測數據 提供參考 並可按個人 需求，滴入高純度 [丰]、[澤]、[炁]、[蘊] 活性精華。",
+                f3_title: "物理微乳化破壁",
+                f3_desc: "利用掌心溫度的物理性摩擦，瞬間形成微乳液載體。",
+                f4_title: "高效直達真皮層",
+                f4_desc: "避開厚重化學乳化劑阻礙，使專利萃取成分使命必達直送肌底。",
+                core_ritual_title: "✦ 核心儀式：油水物理性乳化技術 ✦",
+                p1_h2: "壹、 建立技術壁壘：分子級精密轉化",
+                p1_h3: "Technology Pillar : 突破傳統植萃極限",
+                p1_desc: "臻萃研的核心競爭力在於高階「精準萃取與轉化技術」。我們解決了醫美與化妝品產業長久以來的痛點：大分子無法吸收、高活性易致敏。確保每一滴成分皆具備極高純度、精準滲透與臨床級生物利用率。",
+                b1_label: "技術壁壘 01",
+                b1_title: "人參皂苷精密水解轉化 (CK)",
+                b1_tag1: "分子量極小化 <span class='font-serif'>622 Da</span>",
+                b1_tag2: "黃金轉化濃度 <span class='font-serif'>1.28 mg/g</span>",
+                b1_p: "<strong class='text-gray-900'>定向酵素切割：突破吸收極限</strong><br>傳統人參皂苷分子量龐大，塗抹僅能停留在表皮。臻萃研透過定向酵素水解技術，將大分子精準切割為極微小的 Compound K (CK)。我們達成了具備優異臨床有效性的黃金轉化率，建立極高仿製門檻：",
+                b1_h5: "CK 皂苷臨床靶向與實證功效",
+                b1_l1: "<strong class='text-gray-800'>第一型膠原蛋白管理：</strong>靶向活化纖維母細胞，顯著減少皺紋深度，恢復基底回彈力。",
+                b1_l2: "<strong class='text-gray-800'>內源性玻尿酸自體生成：</strong>精準上調表皮細胞 HAS2 基因表現，由內而外增加含水量。",
+                b1_l3: "<strong class='text-gray-800'>酪氨酸酶源頭抑制：</strong>降低 Tyrosinase 活性，阻斷黑色素合成路徑。",
+                b2_label: "技術壁壘 02",
+                b2_title: "蜂王漿蛋白去敏與微分子化",
+                b2_tag1: "微分子化 <span class='font-serif'>< 3000 Da</span>",
+                b2_tag2: "去敏胜肽與 10-HDA 技術",
+                b2_p: "天然蜂王漿極具營養價值，但巨量蛋白難以吸收且易引發過敏，是業界痛點。<br><br>🛡️ <strong class='text-gray-900'>專研水解去敏化：</strong>利用高倍數酵素切斷過敏原，極敏弱肌也能使用。<br>🚀 <strong class='text-gray-900'>短鏈胜肽剪裁：</strong>巨量蛋白被精準剪裁為可輕易穿透脂質的極微分子胜肽。",
+                b2_h5: "核心活性物質：王漿酸 (10-HDA)",
+                b2_l1: "<strong class='text-gray-800'>纖維母細胞靶點：</strong>促進分泌轉化生長因子強效刺激膠原新生。",
+                b2_l2: "<strong class='text-gray-800'>屏障重塑靶點：</strong>上調絲聚蛋白 (Filaggrin) 表現，大幅強化保濕力。",
+                b2_l3: "<strong class='text-gray-800'>廣譜抗菌：</strong>對引發痘痘的痤瘡丙酸桿菌具備優異抑制作用。",
+                b3_label: "技術壁壘 03",
+                b3_title: "沙棘脂質重構與雙相適應性",
+                b3_tag1: "Omega-7 仿生修復機制",
+                b3_p: "<strong class='text-gray-900'>皮脂膜同源脂質：</strong>沙棘果蘊含罕見的 Ω-7 (棕櫚油酸)，結構與原生皮脂高度重合，無縫接軌修護受損屏障。<br><br><strong class='text-gray-900'>水油雙相高利用率：</strong>同時具備親水性（維生素C、類黃酮）與親脂性（Ω-7）。",
+                b3_l1: "<strong class='text-gray-800'>完美契合雙導系統：</strong>親水多酚融入水相抗氧化，親脂 Ω-7 融入油相修護脂質，將生物利用率推向極限。",
+                b3_l2: "<strong class='text-gray-800'>膠原協同：</strong>豐富維生素C作為膠原生成的關鍵輔酶，聯合抗擊 MMPs 降解酵素。",
+                p2_h2: "貳、 必備基底：油水雙引領",
+                p2_h3: "開啟通道與仿生防禦",
+                p2_desc: "這是所有保養流程的起點，摒棄傳統增稠劑。由「源」提供水相浸潤通道，由「潤」提供油相雙層鎖水。",
+                a_title: "[源] AQUA 前導精華液",
+                a_tag: "仿生啟動技術",
+                a_p1: "<strong class='text-gray-900'>機制靶點：</strong>瞬間柔軟角質，開啟補水通道。作為高生物相容的水相載體，負責搭載後續水溶性成分引領深層滲透。",
+                a_p2: "<strong class='text-gray-900'>科學成分：</strong>微分子玻尿酸、AQUALANCE 鎖水因子、甘草精粹。",
+                o_title: "[潤] OLEA 前導精華油",
+                o_tag: "仿生重塑技術",
+                o_p1: "<strong class='text-gray-900'>機制靶點：</strong>精準模擬天然皮脂，填補角質間隙。作為「油相載體」包覆脂溶性活性物，並在肌膚表面形成防禦層封存營養。",
+                o_p2: "<strong class='text-gray-900'>科學成分：</strong>原生橄欖油、神經醯胺 (Ceramides)。",
+                p2_bottom: "核心基底：1:1 的仿生平衡 &nbsp;✦&nbsp; 模擬皮脂膜關鍵結構",
+                p3_h2: "參、 萃取活性精華：靶向導入分析",
+                p3_h3: "精準應對各類膚況的高階調配",
+                p3_desc: "在健康仿生基底上，加入 1-2 滴純度極高的功效精華，發揮 1+1+1 > 3 的靶向修護加乘效果。",
+                p_title: "[丰] PLENA 蜜潤精華露",
+                p_tag1: "修護 / 提亮",
+                p_tag2: "結構性修護",
+                p_h5: "醫美級去敏修護與透亮",
+                p_desc: "針對環境壓力與疲憊導致的屏障受損，進行深層結構性補給，強效改善發炎與暗沈。",
+                p_l1: "<strong class='text-gray-900'>精粹成分：</strong>蜂王漿水解胜肽、全效沙棘果萃取、三效緊緻修護因子。",
+                p_l2: "<strong class='text-gray-900'>獨家競爭力：</strong>利用極致溫和酵素切斷致敏醣基，解決敏感肌痛點。10-HDA 靶向刺激膠原合成。",
+                p_l3: "<strong class='text-gray-900'>乳化機制：</strong>微分子胜肽在水油雙載體的包覆下，精準消退疲憊炎症。",
+                r_title: "[澤] ROSIDA 水漾精華露",
+                r_tag1: "亮白 / 澄淨",
+                r_tag2: "淨白導航與水油平衡",
+                r_h5: "突破美白致敏的雙效防禦",
+                r_desc: "針對暗沈與屏障脆弱並存的亞洲膚況，提供「淨白+修護」不衝突的高效特調。",
+                r_l1: "<strong class='text-gray-900'>專利成分：</strong>傳明酸、水解蜂王漿微分子胜肽、水漾平衡因子。",
+                r_l2: "<strong class='text-gray-900'>獨家競爭力：</strong>微分子胜肽提供營養，在傳明酸阻斷黑色素的同時，同步進行細胞級修復。",
+                r_l3: "<strong class='text-gray-900'>乳化機制：</strong>與 [潤] 的神經醯胺結合修護角質層，使傳明酸溫和精準防禦暗沈。",
+                q_title: "[炁] Qi 臻萃精華露",
+                q_tag1: "緊緻 / 撫紋",
+                q_tag2: "旗艦抗老貢獻",
+                q_h5: "真皮層修護雷達與時光逆轉",
+                q_desc: "延緩熟齡老化、強化基底彈韌度，結合草本頂尖萃取與現代胜肽醫學的顛峰之作。",
+                q_l1: "<strong class='text-gray-900'>精萃成分：</strong>水解人參皂苷精華、專利 Matrixyl 五胜肽、積雪草。",
+                q_l2: "<strong class='text-gray-900'>獨家競爭力：</strong>高轉化 CK 皂苷直接上調 HAS2 生成玻尿酸。五胜肽靶向強化真皮表皮連接處 (DEJ)。",
+                q_l3: "<strong class='text-gray-900'>乳化機制：</strong>油相基底精準保護脆弱胜肽訊號，順利抵達真皮層，由內而外撐起皺紋。",
+                u_title: "[蘊] AUREA 鎏光潤澤精華油",
+                u_tag1: "極潤 / 修護",
+                u_tag2: "琥珀級脂質封存",
+                u_h5: "深度脂質補給與屏障重塑",
+                u_desc: "針對醫美術後、極乾與熟齡肌，提供最深層的結構性皮脂膜重建工程。",
+                u_l1: "<strong class='text-gray-900'>精萃成分：</strong>沙棘果油 (全果 Ω-7)、植物固醇 (Phytosterols)、神經醯胺。",
+                u_l2: "<strong class='text-gray-900'>獨家競爭力：</strong>神經醯胺抓水，植物固醇穩定雙層膜，Ω-7 提供抗老底物，完全模擬複合脂質。",
+                u_l3: "<strong class='text-gray-900'>乳化機制：</strong>與 [潤] 協同作用，在表皮形成微光屏障，完美封存脂質與水分。",
+                ritual_h2: "專業使用儀式",
+                ritual_desc: "專業油水雙引領物理性乳化技術分析",
+                s1_title: "STEP 1 - 取量",
+                s1_desc: "於掌心倒入適量 [源] 與 [潤]，基本油水比例 1:1，建立仿生載體。",
+                s2_title: "STEP 2 - 加乘",
+                s2_desc: "根據膚況或個人保養需求，加入 1–2 滴高濃度靶向活性精華。",
+                s3_title: "STEP 3 - 乳化",
+                s3_desc: "雙手合十搓揉，利用掌心溫度與物理性摩擦使油水瞬間微乳化。",
+                s4_title: "STEP 4 - 敷按",
+                s4_desc: "輕壓於臉部，感受仿生載體保護下的活性胜肽無阻礙層層滲透。",
+                ft_1_title: "產品屬性與宣稱聲明",
+                ft_1_desc: "本系列產品依據法規分類為「一般化妝品」，僅供日常皮膚保養。提及之核心成分機轉係基於科學文獻與數據，供參閱護膚潛力。",
+                ft_2_title: "國際認證與製造保障",
+                ft_2_desc: "由 ISO 22716 / GMP 國際認證廠生產。與經濟部嘉義產業創新研發中心合作，確保從源頭萃取至終端產品具備極高穩定性。",
+                ft_3_title: "合規宣告與品質承諾",
+                ft_3_desc: "雖採用高階去敏技術，仍建議首次使用於耳後進行測試。避開開放性傷口並存放於陰涼處，以維持活性胜肽與酵素效能。",
+                ft_copy: "EssZenbio 臻萃研 <br>高階科研萃取 × 仿生保養美學"
+            },
+            "zh-CN": {
+                main_title: "臻萃研",
+                sub_title: "高阶产品矩阵与仿生基底技术解析",
+                desc_title: "从科研提取到精准靶向：不可复制的技术壁垒",
+                n_home: "首页",
+                tech_h3: "高生物利用率载体技术 (Biomimetic Delivery System)",
+                sci_h4: "科学叙事：为何「源」与「润」必须在使用前一刻才融合？",
+                sci_p1: "在皮肤科学中，传统保养品为了将水与油混合在同一个瓶子里，往往依赖「化学界面活性剂（乳化剂）」。然而，强行破坏脂质结构的化学物质，长期使用会导致角质层受损、引发敏弱与慢性发炎。",
+                sci_p2: "突破传统化学乳化剂的局限。保养不应是繁琐的叠加，而是根据环境与肤况，<strong class='text-brand-700'>构筑能被肌肤完全识别的仿生载体 (Biomimetic Carrier)。</strong>",
+                sci_p3: "我们坚持将提供水相浸润通道的 <strong class='text-gray-900'>[源]</strong> 与提供脂质重塑的 <strong class='text-gray-900'>[润]</strong> 分开。只有当您在掌心将两者以 1:1 混合，并滴入高浓度靶向精华，<strong class='text-brand-700'>利用体温与物理性搓揉的瞬间</strong>，才会形成同时包覆亲水性与亲脂性活性成分的「微乳液 (Microemulsion)」。",
+                sci_p4: "这个瞬间生成的仿生载体，与人体天然的「皮脂膜」组成极度相似，能骗过皮肤的防御机制，保护脆弱的胜肽信号不被降解，无阻碍地将高活性精华直送真皮层，实现 <strong class='text-brand-700 font-serif'>1+1+1 > 3</strong> 的临床级生物利用率。",
+                f1_title: "仿生基底构筑",
+                f1_desc: "以 [源] AQUA (水相) 与 [润] OLEA (油相) 1:1 构建完美仿生皮脂膜，瞬间柔软角质。",
+                f2_title: "活性靶向精准滴入",
+                f2_desc: "依据 本公司 AI 检测数据 提供参考 并可按个人 需求，滴入高纯度 [丰]、[泽]、[炁]、[蕴] 活性精华。",
+                f3_title: "物理微乳化破壁",
+                f3_desc: "利用掌心温度的物理性摩擦，瞬间形成微乳液载体。",
+                f4_title: "高效直达真皮层",
+                f4_desc: "避开厚重化学乳化剂阻碍，使专利萃取成分使命必达直送肌底。",
+                core_ritual_title: "✦ 核心仪式：油水物理性乳化技术 ✦",
+                p1_h2: "壹、 建立技术壁垒：分子级精密转化",
+                p1_h3: "Technology Pillar : 突破传统植萃极限",
+                p1_desc: "臻萃研的核心竞争力在于高阶「精准萃取与转化技术」。我们解决了医美与化妆品产业长久以来的痛点：大分子无法吸收、高活性易致敏。确保每一滴成分皆具备极高纯度、精准渗透与临床级生物利用率。",
+                b1_label: "技术壁垒 01",
+                b1_title: "人参皂苷精密水解转化 (CK)",
+                b1_tag1: "分子量极小化 <span class='font-serif'>622 Da</span>",
+                b1_tag2: "黄金转化浓度 <span class='font-serif'>1.28 mg/g</span>",
+                b1_p: "<strong class='text-gray-900'>定向酵素切割：突破吸收极限</strong><br>传统人参皂苷分子量庞大，涂抹仅能停留在表皮。臻萃研透过定向酵素水解技术，将大分子精准切割为极微小的 Compound K (CK)。我们达成了具备优异临床有效性的黄金转化率，建立极高仿制门槛：",
+                b1_h5: "CK 皂苷临床靶向与实证功效",
+                b1_l1: "<strong class='text-gray-800'>第一型胶原蛋白管理：</strong>靶向活化纤维母细胞，显著减少皱纹深度，恢复基底回弹力。",
+                b1_l2: "<strong class='text-gray-800'>内源性玻尿酸自体生成：</strong>精准上调表皮细胞 HAS2 基因表现，由内而外增加含水量。",
+                b1_l3: "<strong class='text-gray-800'>酪氨酸酶源头抑制：</strong>降低 Tyrosinase 活性，阻断黑色素合成路径。",
+                b2_label: "技术壁垒 02",
+                b2_title: "蜂王浆蛋白去敏与微分子化",
+                b2_tag1: "微分子化 <span class='font-serif'>< 3000 Da</span>",
+                b2_tag2: "去敏胜肽与 10-HDA 技术",
+                b2_p: "天然蜂王浆极具营养价值，但巨量蛋白难以吸收且易引发过敏，是业界痛点。<br><br>🛡️ <strong class='text-gray-900'>专研水解去敏化：</strong>利用高倍数酵素切断过敏原，极敏弱肌也能使用。<br>🚀 <strong class='text-gray-900'>短链胜肽剪裁：</strong>巨量蛋白被精准剪裁为可轻易穿透脂质的极微分子胜肽。",
+                b2_h5: "核心活性物质：王浆酸 (10-HDA)",
+                b2_l1: "<strong class='text-gray-800'>纤维母细胞靶点：</strong>促进分泌转化生长因子强效刺激胶原新生。",
+                b2_l2: "<strong class='text-gray-800'>屏障重塑靶点：</strong>上调丝聚蛋白 (Filaggrin) 表现，大幅强化保湿力。",
+                b2_l3: "<strong class='text-gray-800'>广谱抗菌：</strong>对引发痘痘的痤疮丙酸杆菌具备优异抑制作用。",
+                b3_label: "技术壁垒 03",
+                b3_title: "沙棘脂质重构与双相适应性",
+                b3_tag1: "Omega-7 仿生修复机制",
+                b3_p: "<strong class='text-gray-900'>皮脂膜同源脂质：</strong>沙棘果蕴含罕见的 Ω-7 (棕榈油酸)，结构与原生皮脂高度重合，无缝接轨修护受损屏障。<br><br><strong class='text-gray-900'>水油双相高利用率：</strong>同时具备亲水性（维生素C、类黄酮）与亲脂性（Ω-7）。",
+                b3_l1: "<strong class='text-gray-800'>完美契合双导系统：</strong>亲水多酚融入水相抗氧化，亲脂 Ω-7 融入油相修护脂质，将生物利用率推向极限。",
+                b3_l2: "<strong class='text-gray-800'>胶原协同：</strong>丰富维生素C作为胶原生成的关键辅酶，联合抗击 MMPs 降解酵素。",
+                p2_h2: "贰、 必备基底：油水双引领",
+                p2_h3: "开启通道与仿生防御",
+                p2_desc: "这是所有保养流程的起点，摒弃传统增稠剂。由「源」提供水相浸润通道，由「润」提供油相双层锁水。",
+                a_title: "[源] AQUA 前导精华液",
+                a_tag: "仿生启动技术",
+                a_p1: "<strong class='text-gray-900'>机制靶点：</strong>瞬间柔软角质，开启补水通道。作为高生物相容的水相载体，负责搭载后续水溶性成分引领深层渗透。",
+                a_p2: "<strong class='text-gray-900'>科学成分：</strong>微分子玻尿酸、AQUALANCE 锁水因子、甘草精粹。",
+                o_title: "[润] OLEA 前导精华油",
+                o_tag: "仿生重塑技术",
+                o_p1: "<strong class='text-gray-900'>机制靶点：</strong>精准模拟天然皮脂，填补角质间隙。作为「油相载体」包覆脂溶性活性物，并在肌肤表面形成防御层封存营养。",
+                o_p2: "<strong class='text-gray-900'>科学成分：</strong>原生橄榄油、神经酰胺 (Ceramides)。",
+                p2_bottom: "核心基底：1:1 的仿生平衡 &nbsp;✦&nbsp; 模拟皮脂膜关键结构",
+                p3_h2: "参、 萃取活性精华：靶向导入分析",
+                p3_h3: "精准应对各类肤况的高阶调配",
+                p3_desc: "在健康仿生基底上，加入 1-2 滴纯度极高的功效精华，发挥 1+1+1 > 3 的靶向修护加乘效果。",
+                p_title: "[丰] PLENA 蜜润精华露",
+                p_tag1: "修护 / 提亮",
+                p_tag2: "结构性修护",
+                p_h5: "医美级去敏修护与透亮",
+                p_desc: "针对环境压力与疲惫导致的屏障受损，进行深层结构性补给，强效改善发炎与暗沈。",
+                p_l1: "<strong class='text-gray-900'>精粹成分：</strong>蜂王浆水解胜肽、全效沙棘果萃取、三效紧致修护因子。",
+                p_l2: "<strong class='text-gray-900'>独家竞争力：</strong>利用极致温和酵素切断致敏醣基，解决敏感肌痛点。10-HDA 靶向刺激胶原合成。",
+                p_l3: "<strong class='text-gray-900'>乳化机制：</strong>微分子胜肽在水油双载体的包覆下，精准消退疲惫炎症。",
+                r_title: "[泽] ROSIDA 水漾精华露",
+                r_tag1: "亮白 / 澄净",
+                r_tag2: "净白导航与水油平衡",
+                r_h5: "突破美白致敏的双效防御",
+                r_desc: "针对暗沈与屏障脆弱并存的亚洲肤况，提供「净白+修护」不冲突的高效特调。",
+                r_l1: "<strong class='text-gray-900'>专利成分：</strong>传明酸、水解蜂王浆微分子胜肽、水漾平衡因子。",
+                r_l2: "<strong class='text-gray-900'>独家竞争力：</strong>微分子胜肽提供营养，在传明酸阻断黑色素的同时，同步进行细胞级修复。",
+                r_l3: "<strong class='text-gray-900'>乳化机制：</strong>与 [润] 的神经酰胺结合修护角质层，使传明酸温和精准防御暗沈。",
+                q_title: "[炁] Qi 臻萃精华露",
+                q_tag1: "紧致 / 抚纹",
+                q_tag2: "旗舰抗老贡献",
+                q_h5: "真皮层修护雷达与时光逆转",
+                q_desc: "延缓熟龄老化、强化基底弹韧度，结合草本顶尖萃取与现代胜肽医学的颠峰之作。",
+                q_l1: "<strong class='text-gray-900'>精萃成分：</strong>水解人参皂苷精华、专利 Matrixyl 五胜肽、积雪草。",
+                q_l2: "<strong class='text-gray-900'>独家竞争力：</strong>高转化 CK 皂苷直接上调 HAS2 生成玻尿酸。五胜肽靶向强化真皮表皮连接处 (DEJ)。",
+                q_l3: "<strong class='text-gray-900'>乳化机制：</strong>油相基底精准保护脆弱胜肽信号，顺利抵达真皮层，由内而外撑起皱纹。",
+                u_title: "[蕴] AUREA 鎏光润泽精华油",
+                u_tag1: "极润 / 修护",
+                u_tag2: "琥珀级脂质封存",
+                u_h5: "深度脂质补给与屏障重塑",
+                u_desc: "针对医美术后、极干与熟龄肌，提供最深层的结构性皮脂膜重建工程。",
+                u_l1: "<strong class='text-gray-900'>精萃成分：</strong>沙棘果油 (全果 Ω-7)、植物固醇 (Phytosterols)、神经酰胺。",
+                u_l2: "<strong class='text-gray-900'>独家竞争力：</strong>神经酰胺抓水，植物固醇稳定双层膜，Ω-7 提供抗老底物，完全模拟复合脂质。",
+                u_l3: "<strong class='text-gray-900'>乳化机制：</strong>与 [润] 协同作用，在表皮形成微光屏障，完美封存脂质与水分。",
+                ritual_h2: "专业使用仪式",
+                ritual_desc: "专业油水双引领物理性乳化技术分析",
+                s1_title: "STEP 1 - 取量",
+                s1_desc: "于掌心倒入适量 [源] 与 [润]，基本油水比例 1:1，建立仿生载体。",
+                s2_title: "STEP 2 - 加乘",
+                s2_desc: "根据肤况或个人保养需求，加入 1–2 滴高浓度靶向活性精华。",
+                s3_title: "STEP 3 - 乳化",
+                s3_desc: "双手合十搓揉，利用掌心温度与物理性摩擦使油水瞬间微乳化。",
+                s4_title: "STEP 4 - 敷按",
+                s4_desc: "轻压于脸部，感受仿生载体保护下的活性胜肽无阻碍层层渗透。",
+                ft_1_title: "产品属性与宣称声明",
+                ft_1_desc: "本系列产品依据法规分类为「一般化妆品」，仅供日常皮肤保养。提及之核心成分机转系基于科学文献与数据，供参阅护肤潜力。",
+                ft_2_title: "国际认证与制造保障",
+                ft_2_desc: "由 ISO 22716 / GMP 国际认证厂生产。与经济部嘉义产业创新研发中心合作，确保从源头萃取至终端产品具备极高稳定性。",
+                ft_3_title: "合规宣告与品质承诺",
+                ft_3_desc: "虽采用高阶去敏技术，仍建议首次使用于耳后进行测试。避开开放性伤口并存放于阴凉处，以维持活性胜肽与酵素效能。",
+                ft_copy: "EssZenbio 臻萃研 <br>高阶科研萃取 × 仿生保养美学"
+            },
+            "en": {
+                main_title: "EssZenbio",
+                sub_title: "Advanced Matrix & Biomimetic Delivery Technology",
+                desc_title: "From Scientific Extraction to Precision Targeting: The Unreplicable Technical Barrier",
+                n_home: "Home",
+                tech_h3: "Biomimetic Delivery System",
+                sci_h4: "Scientific Narrative: Why Must 'AQUA' & 'OLEA' Fuse at the Last Second?",
+                sci_p1: "In dermatology, conventional skincare relies on chemical surfactants (emulsifiers) to mix water and oil. However, long-term use of these harsh chemicals disrupts the skin's lipid structure, compromising the Stratum Corneum and triggering sensitivity and chronic inflammation.",
+                sci_p2: "Breaking the limits of traditional emulsifiers. Skincare shouldn't be about cumbersome layering. It should construct a <strong class='text-brand-700'>Biomimetic Carrier</strong> fully recognized by the skin.",
+                sci_p3: "We insist on separating <strong class='text-gray-900'>[AQUA]</strong> (hydration channel) and <strong class='text-gray-900'>[OLEA]</strong> (lipid remodeling). Only when you mix them 1:1 in your palm, add targeted serums, and <strong class='text-brand-700'>utilize body heat and physical friction</strong>, does a 'Microemulsion' form, encapsulating both hydrophilic and lipophilic actives instantly.",
+                sci_p4: "This instantly generated biomimetic carrier mimics the human 'hydrolipid film'. It bypasses skin defenses, protects fragile peptide signals from degradation, and seamlessly delivers high-activity serums to the dermis, achieving a <strong class='text-brand-700 font-serif'>1+1+1 > 3</strong> clinical-grade bioavailability.",
+                f1_title: "Biomimetic Base",
+                f1_desc: "Mix [AQUA] & [OLEA] 1:1 to build a perfect biomimetic sebum film, instantly softening the stratum corneum.",
+                f2_title: "Precision Targeted Infusion",
+                f2_desc: "Infuse high-purity [PLENA], [ROSIDA], [Qi], or [AUREA] serums based on AI analysis or personal needs.",
+                f3_title: "Physical Microemulsion",
+                f3_desc: "Utilize palm temperature and physical friction to instantly form a microemulsion carrier.",
+                f4_title: "High-Efficacy Dermal Delivery",
+                f4_desc: "Bypass heavy emulsifiers, ensuring patented extracts are delivered directly to the basal layer.",
+                core_ritual_title: "✦ Core Ritual: Physical Emulsification Technology ✦",
+                p1_h2: "I. Technical Barriers: Molecular Precision Transformation",
+                p1_h3: "Technology Pillar: Breaking Botanical Extraction Limits",
+                p1_desc: "EssZenbio's core strength lies in advanced 'Precision Extraction & Transformation Technology'. We resolve the long-standing industry pain points: poor absorption of macromolecules and high sensitization of potent actives, ensuring clinical-grade bioavailability.",
+                b1_label: "Barrier 01",
+                b1_title: "Precision Hydrolysis of Ginsenoside (CK)",
+                b1_tag1: "Micromolecularization <span class='font-serif'>622 Da</span>",
+                b1_tag2: "Golden Concentration <span class='font-serif'>1.28 mg/g</span>",
+                b1_p: "<strong class='text-gray-900'>Targeted Enzyme Cleavage:</strong> Traditional ginsenosides only sit on the epidermis. We use targeted enzymatic hydrolysis to precisely cleave them into minuscule Compound K (CK), establishing a high imitation barrier:",
+                b1_h5: "Clinical Targeting of CK Saponin",
+                b1_l1: "<strong class='text-gray-800'>Collagen Management:</strong> Targets fibroblasts, visibly reducing wrinkle depth.",
+                b1_l2: "<strong class='text-gray-800'>Endogenous HA:</strong> Upregulates the HAS2 gene to increase moisture from within.",
+                b1_l3: "<strong class='text-gray-800'>Tyrosinase Inhibition:</strong> Decreases tyrosinase activity to block melanin synthesis.",
+                b2_label: "Barrier 02",
+                b2_title: "Royal Jelly Desensitization & Micromolecularization",
+                b2_tag1: "Micromolecularization <span class='font-serif'>< 3000 Da</span>",
+                b2_tag2: "Desensitizing Peptides & 10-HDA",
+                b2_p: "Natural royal jelly is highly nutritious but highly allergenic and hard to absorb.<br><br>🛡️ <strong class='text-gray-900'>Desensitization:</strong> Enzymes cleave allergens, making it safe for post-procedure skin.<br>🚀 <strong class='text-gray-900'>Short-Chain Peptides:</strong> Tailored into micro-peptides that easily penetrate lipids.",
+                b2_h5: "Core Active: Royal Jelly Acid (10-HDA)",
+                b2_l1: "<strong class='text-gray-800'>Fibroblasts:</strong> Promotes TGF secretion to stimulate neocollagenesis.",
+                b2_l2: "<strong class='text-gray-800'>Barrier Remodeling:</strong> Upregulates Filaggrin expression to strengthen hydration.",
+                b2_l3: "<strong class='text-gray-800'>Antibacterial:</strong> Exhibits excellent inhibitory effects on C. acnes.",
+                b3_label: "Barrier 03",
+                b3_title: "Sea Buckthorn Restructuring & Biphasic Adaptability",
+                b3_tag1: "Omega-7 Biomimetic Repair",
+                b3_p: "<strong class='text-gray-900'>Hydrolipid Homologous:</strong> Contains rare Ω-7, highly overlapping with human sebum to seamlessly repair barriers.<br><br><strong class='text-gray-900'>Biphasic Utilization:</strong> Possesses both hydrophilic (Vit C, flavonoids) and lipophilic (Ω-7) properties.",
+                b3_l1: "<strong class='text-gray-800'>Dual-Delivery Synergy:</strong> Hydrophilic polyphenols blend into the water phase; lipophilic Ω-7 blends into the oil phase.",
+                b3_l2: "<strong class='text-gray-800'>Collagen Synergy:</strong> Vitamin C acts as a key coenzyme against MMP degrading enzymes.",
+                p2_h2: "II. Essential Base: Dual Navigation",
+                p2_h3: "Opening Channels and Biomimetic Defense",
+                p2_desc: "The starting point of all routines, abandoning chemical thickeners. 'AQUA' provides the hydration channel; 'OLEA' provides the lipid moisture lock.",
+                a_title: "[AQUA] Pre-Essence Solution",
+                a_tag: "Biomimetic Activation",
+                a_p1: "<strong class='text-gray-900'>Mechanism:</strong> Instantly softens stratum corneum and opens hydration channels. Carries water-soluble ingredients for deep penetration.",
+                a_p2: "<strong class='text-gray-900'>Ingredients:</strong> Micro-molecular Hyaluronic Acid, AQUALANCE, Licorice Extract.",
+                o_title: "[OLEA] Pre-Essence Oil",
+                o_tag: "Biomimetic Remodeling",
+                o_p1: "<strong class='text-gray-900'>Mechanism:</strong> Precisely mimics natural sebum to fill intercellular gaps. Encapsulates lipophilic actives and forms a defense layer.",
+                o_p2: "<strong class='text-gray-900'>Ingredients:</strong> Virgin Olive Oil, Ceramides.",
+                p2_bottom: "Core Base: 1:1 Biomimetic Balance &nbsp;✦&nbsp; Hydrolipid Film Structure",
+                p3_h2: "III. Targeted Active Serums",
+                p3_h3: "Advanced Blends for Various Skin Conditions",
+                p3_desc: "On the biomimetic base, add 1-2 drops of ultra-pure serums to unleash a 1+1+1 > 3 synergistic repair effect.",
+                p_title: "[PLENA] Honey Moisture Essence",
+                p_tag1: "Repair / Brightening",
+                p_tag2: "Structural Repair",
+                p_h5: "Medical-Grade Desensitizing Repair",
+                p_desc: "Provides deep structural replenishment for compromised skin barriers caused by stress, potently improving inflammation.",
+                p_l1: "<strong class='text-gray-900'>Ingredients:</strong> Royal Jelly Peptides, Sea Buckthorn Extract, Firming Factor.",
+                p_l2: "<strong class='text-gray-900'>Edge:</strong> Gentle enzymes cleave allergenic groups. 10-HDA targets collagen synthesis.",
+                p_l3: "<strong class='text-gray-900'>Mechanism:</strong> Encapsulated micro-peptides precisely subside fatigue-induced inflammation.",
+                r_title: "[ROSIDA] Watery Essence",
+                r_tag1: "Brightening / Clarifying",
+                r_tag2: "Hydrolipid Balance",
+                r_h5: "Dual Defense Whitening Breakthrough",
+                r_desc: "Provides a non-conflicting, high-efficacy 'Whitening + Repair' blend for dull, fragile skin.",
+                r_l1: "<strong class='text-gray-900'>Ingredients:</strong> Tranexamic Acid, Royal Jelly Peptides, Watery Balance Factor.",
+                r_l2: "<strong class='text-gray-900'>Edge:</strong> Peptides provide nutrition while Tranexamic Acid blocks melanin and repairs at the cellular level.",
+                r_l3: "<strong class='text-gray-900'>Mechanism:</strong> Combines with [OLEA] ceramides to repair the stratum corneum, defending against dullness gently.",
+                q_title: "[Qi] Firming Essence",
+                q_tag1: "Firming / Anti-Wrinkle",
+                q_tag2: "Flagship Anti-Aging",
+                q_h5: "Dermal Repair Radar & Age Reversal",
+                q_desc: "Delays mature aging and strengthens basal resilience. A masterpiece of botanical extracts and modern peptides.",
+                q_l1: "<strong class='text-gray-900'>Ingredients:</strong> Hydrolyzed Ginsenoside, Patented Matrixyl Pentapeptide, Centella.",
+                q_l2: "<strong class='text-gray-900'>Edge:</strong> CK saponin upregulates HAS2 for HA generation. Matrixyl targets and strengthens the DEJ.",
+                q_l3: "<strong class='text-gray-900'>Mechanism:</strong> Oil base protects fragile peptide signals, ensuring delivery to the dermis to plump wrinkles.",
+                u_title: "[AUREA] Glow Moisture Oil",
+                u_tag1: "Intense Hydration",
+                u_tag2: "Amber-Grade Lipid Sealing",
+                u_h5: "Deep Lipid Replenishment",
+                u_desc: "Provides deep structural hydrolipid film reconstruction for post-procedure, extremely dry, and mature skin.",
+                u_l1: "<strong class='text-gray-900'>Ingredients:</strong> Sea Buckthorn Oil (Ω-7), Phytosterols, Ceramides.",
+                u_l2: "<strong class='text-gray-900'>Edge:</strong> Perfect complex lipid simulation. Ceramides capture water, phytosterols stabilize bilayers, Ω-7 provides anti-aging substrate.",
+                u_l3: "<strong class='text-gray-900'>Mechanism:</strong> Synergizes with [OLEA] to form a luminescent barrier, perfectly sealing in lipids and moisture.",
+                ritual_h2: "Professional Ritual",
+                ritual_desc: "Abandoning chemical thickeners, returning control to you, <br class='hidden md:block'>achieving the ultimate 1+1+1 > 3 bioavailability.",
+                s1_title: "STEP 1 - Dispense",
+                s1_desc: "Dispense [AQUA] & [OLEA] into the palm, 1:1 ratio, establishing the biomimetic carrier.",
+                s2_title: "STEP 2 - Synergize",
+                s2_desc: "Add 1-2 drops of targeted active serum based on skin needs.",
+                s3_title: "STEP 3 - Emulsify",
+                s3_desc: "Rub hands together, using body heat and friction to instantly micro-emulsify.",
+                s4_title: "STEP 4 - Press",
+                s4_desc: "Gently press onto the face, experiencing the unhindered penetration of protected peptides.",
+                ft_1_title: "Product Claims",
+                ft_1_desc: "Classified as 'General Cosmetics' for daily skincare. Mechanisms mentioned are based on scientific literature.",
+                ft_2_title: "International Certification",
+                ft_2_desc: "Manufactured in an ISO 22716 / GMP certified facility in collaboration with industry R&D centers.",
+                ft_3_title: "Quality Commitment",
+                ft_3_desc: "Patch test recommended for first-time use. Store in a cool, dry place to maintain peptide efficacy.",
+                ft_copy: "EssZenbio <br>Advanced Cosmeceuticals × Biomimetic Skincare Aesthetics"
+            },
+            "ja": {
+                main_title: "エッセンス・ゼンバイオ (臻萃研)",
+                sub_title: "ハイエンド製品マトリックスと生体模倣技術",
+                desc_title: "科学的抽出から精密ターゲティングへ：模倣不可能な技術的障壁",
+                n_home: "ホーム",
+                tech_h3: "高バイオアベイラビリティ担体技術 (Biomimetic Delivery)",
+                sci_h4: "科学的視点：なぜ「源」と「潤」は直前に融合させるのか？",
+                sci_p1: "皮膚科学において、従来のスキンケア製品は水と油を混ぜるため「化学界面活性剤」に依存します。しかし、これらは脂質構造を破壊し、長期使用は角質層を傷つけ敏感肌を引き起こします。",
+                sci_p2: "化学乳化剤の限界を突破。<strong class='text-brand-700'>肌が完全に認識できる生体模倣担体 (Biomimetic Carrier) を構築します。</strong>",
+                sci_p3: "水性経路を開く <strong class='text-gray-900'>[源]</strong> と脂質を再構築する <strong class='text-gray-900'>[潤]</strong> は分けています。手のひらで1:1で混ぜ、エッセンスを加え、<strong class='text-brand-700'>体温と摩擦を利用した瞬間</strong>に、マイクロエマルジョンが形成されます。",
+                sci_p4: "この瞬時に生成される担体は、人間の皮脂膜に極めて似ています。防御機構をすり抜け、ペプチドを分解から守り、真皮層へ直接届け、<strong class='text-brand-700 font-serif'>1+1+1 > 3</strong> の臨床的バイオアベイラビリティを実現します。",
+                f1_title: "生体模倣ベース構築",
+                f1_desc: "[源]と[潤]を1:1で用い、完璧な生体模倣皮脂膜を構築し、瞬時に角質を柔軟に。",
+                f2_title: "精密ターゲット注入",
+                f2_desc: "AIデータやニーズに応じ、高純度エッセンス [丰] [澤] [炁] [蘊] を数滴追加。",
+                f3_title: "物理的マイクロ乳化",
+                f3_desc: "手のひらの温度と摩擦を利用して、瞬時にマイクロエマルジョン担体を形成。",
+                f4_title: "真皮層への高効率到達",
+                f4_desc: "化学乳化剤の障害を避け、特許成分の一滴一滴を確実に肌の奥深くへ届けます。",
+                core_ritual_title: "✦ コアリチュアル：物理的乳化技術 ✦",
+                p1_h2: "壱. 技術的障壁：分子レベルの精密変換",
+                p1_h3: "Technology Pillar : 従来の植物抽出の限界を突破",
+                p1_desc: "当社の核心的な競争力は、ハイエンドな「精密抽出と変換技術」。大分子が吸収されない、高活性成分がアレルギーを起こすという業界の課題を解決し、臨床レベルのバイオアベイラビリティを確保します。",
+                b1_label: "技術的障壁 01",
+                b1_title: "ジンセノサイド精密加水分解 (CK)",
+                b1_tag1: "極小分子化 <span class='font-serif'>622 Da</span>",
+                b1_tag2: "黄金変換濃度 <span class='font-serif'>1.28 mg/g</span>",
+                b1_p: "<strong class='text-gray-900'>標的酵素切断：</strong>従来は表皮に留まるのみ。標的酵素により大分子を極小の Compound K (CK) に精密切断し、高い障壁を構築：",
+                b1_h5: "CKサポニンの臨床的ターゲット",
+                b1_l1: "<strong class='text-gray-800'>コラーゲン管理：</strong>線維芽細胞を標的とし、シワの深さを減少。",
+                b1_l2: "<strong class='text-gray-800'>内因性ヒアルロン酸：</strong>HAS2遺伝子発現を上げ水分量を増加。",
+                b1_l3: "<strong class='text-gray-800'>チロシナーゼ阻害：</strong>活性を低下させ、メラニン合成を遮断。",
+                b2_label: "技術的障壁 02",
+                b2_title: "ローヤルゼリー脱感作と微細分子化",
+                b2_tag1: "微細分子化 <span class='font-serif'>< 3000 Da</span>",
+                b2_tag2: "脱感作ペプチド & 10-HDA",
+                b2_p: "巨大なタンパク質は吸収されにくく、アレルギーを起こしやすい。<br><br>🛡️ <strong class='text-gray-900'>脱感作：</strong>酵素でアレルゲンを切断、敏感肌でも使用可能に。<br>🚀 <strong class='text-gray-900'>短鎖ペプチド：</strong>脂質バリアを通過できる極小分子に精密剪定。",
+                b2_h5: "核心活性物質：ロイヤルゼリー酸 (10-HDA)",
+                b2_l1: "<strong class='text-gray-800'>線維芽細胞：</strong>TGFの分泌を促進し、コラーゲン新生を刺激。",
+                b2_l2: "<strong class='text-gray-800'>バリア再構築：</strong>フィラグリン発現を上げ、自己保湿力を強化。",
+                b2_l3: "<strong class='text-gray-800'>広域抗菌：</strong>アクネ菌に対して優れた抑制作用。",
+                b3_label: "技術的障壁 03",
+                b3_title: "サジー脂質再構築と二相適応性",
+                b3_tag1: "Omega-7 生体模倣修復",
+                b3_p: "<strong class='text-gray-900'>皮脂膜同源：</strong>稀少なΩ-7を含み、人間の皮脂と構造が重なり、バリアをシームレスに修復。<br><br><strong class='text-gray-900'>水油二相利用：</strong>親水性（ビタミンC）と親油性（Ω-7）を併せ持つ。",
+                b3_l1: "<strong class='text-gray-800'>デュアルガイド：</strong>親水性ポリフェノールは水相で抗酸化、親油性Ω-7は油相で脂質を修復。",
+                b3_l2: "<strong class='text-gray-800'>コラーゲン相乗効果：</strong>豊富なビタミンCがMMP分解酵素に対抗。",
+                p2_h2: "弐. 必須ベース：オイルとウォーター",
+                p2_h3: "経路の開放と生体模倣防御",
+                p2_desc: "スキンケアの出発点。「源」が水相の浸透経路を提供し、「潤」が油相で水分を閉じ込めます。",
+                a_title: "[源] AQUA プレエッセンス",
+                a_tag: "生体模倣活性化",
+                a_p1: "<strong class='text-gray-900'>メカニズム：</strong>角質を柔らかくし、水分補給の経路を開く。水溶性成分を深層まで導きます。",
+                a_p2: "<strong class='text-gray-900'>成分：</strong>微分子ヒアルロン酸、AQUALANCE、甘草エキス。",
+                o_title: "[潤] OLEA プレエッセンスオイル",
+                o_tag: "生体模倣再構築",
+                o_p1: "<strong class='text-gray-900'>メカニズム：</strong>天然皮脂を精密に模倣し、角質の隙間を埋める。脂溶性成分を包み込み、防御層を形成。",
+                o_p2: "<strong class='text-gray-900'>成分：</strong>バージンオリーブオイル、セラミド。",
+                p2_bottom: "コアベース：1:1 生体模倣バランス &nbsp;✦&nbsp; 皮脂膜重要構造",
+                p3_h2: "参. ターゲット導入分析",
+                p3_h3: "肌状態に正確に対応するハイエンドブレンド",
+                p3_desc: "生体模倣ベースの上に、効能エッセンスを1〜2滴加え、1+1+1 > 3 の相乗的修復効果を発揮します。",
+                p_title: "[丰] PLENA ハニーモイスチャー",
+                p_tag1: "修復 / ブライトニング",
+                p_tag2: "構造的修復",
+                p_h5: "医療レベルの脱感作修復",
+                p_desc: "環境ストレスによるバリア損傷に対して深層から構造的な補給を行い、炎症とくすみを改善。",
+                p_l1: "<strong class='text-gray-900'>成分：</strong>ローヤルゼリー加水分解ペプチド、シーバックソーン、引き締め因子。",
+                p_l2: "<strong class='text-gray-900'>競争力：</strong>穏やかな酵素でアレルゲンを切断。10-HDAがコラーゲン合成を刺激。",
+                p_l3: "<strong class='text-gray-900'>メカニズム：</strong>担体に包まれた微細ペプチドが、疲労による炎症を正確に退かせます。",
+                r_title: "[澤] ROSIDA ウォータリー",
+                r_tag1: "美白 / クリア",
+                r_tag2: "水油バランス",
+                r_h5: "美白によるアレルギーを突破",
+                r_desc: "くすみとバリアの脆弱さが共存する肌に対し、「美白＋修復」の高効率ブレンドを提供。",
+                r_l1: "<strong class='text-gray-900'>成分：</strong>トラネキサム酸、ローヤルゼリー微細ペプチド、ウォータリーバランス因子。",
+                r_l2: "<strong class='text-gray-900'>競争力：</strong>ペプチドが栄養を提供し、トラネキサム酸がメラニンを遮断し細胞レベルで修復。",
+                r_l3: "<strong class='text-gray-900'>メカニズム：</strong>[潤]のセラミドと結合して角質層を修復し、穏やかにくすみを防御。",
+                q_title: "[炁] Qi ファーミング",
+                q_tag1: "引き締め / シワ改善",
+                q_tag2: "アンチエイジング",
+                q_h5: "真皮層修復レーダーと時間の逆転",
+                q_desc: "老化を遅らせ、基底の弾力を強化。植物抽出と現代ペプチド医学を組み合わせた傑作。",
+                q_l1: "<strong class='text-gray-900'>成分：</strong>加水分解ジンセノサイド、Matrixylペンタペプチド、ツボクサ。",
+                q_l2: "<strong class='text-gray-900'>競争力：</strong>CKサポニンがHAS2を上げヒアルロン酸を生成。Matrixylが真皮表皮接合部(DEJ)を強化。",
+                q_l3: "<strong class='text-gray-900'>メカニズム：</strong>油相がペプチドシグナルを分解から保護し、真皮層に到達させシワを押し上げます。",
+                u_title: "[蘊] AUREA グローモイスチャー",
+                u_tag1: "極潤 / 修復",
+                u_tag2: "脂質封印",
+                u_h5: "深い脂質補給とバリア再構築",
+                u_desc: "美容医療後、極度の乾燥、成熟肌に対し、最も深い構造的な皮脂膜再構築を提供。",
+                u_l1: "<strong class='text-gray-900'>成分：</strong>シーバックソーンオイル(Ω-7)、フィトステロール、セラミド。",
+                u_l2: "<strong class='text-gray-900'>競争力：</strong>複合脂質を模倣。セラミドが水分を掴み、フィトステロールが安定させ、Ω-7が抗老化。",
+                u_l3: "<strong class='text-gray-900'>メカニズム：</strong>[潤]との相乗効果により、表皮に微光のバリアを形成し、脂質と水分を完璧に封じ込めます。",
+                ritual_h2: "専門的な使用リチュアル",
+                ritual_desc: "化学的な増粘剤を排除し、主導権を消費者に返し、<br class='hidden md:block'>1+1+1 > 3 の究極のバイオアベイラビリティを達成。",
+                s1_title: "STEP 1 - 適量",
+                s1_desc: "手のひらに [源] と [潤] を 1:1 で注ぎ、生体模倣担体を構築。",
+                s2_title: "STEP 2 - 相乗",
+                s2_desc: "肌のニーズに基づき、高濃度のターゲット活性エッセンスを1〜2滴追加。",
+                s3_title: "STEP 3 - 乳化",
+                s3_desc: "両手を合わせ、手のひらの温度と摩擦を利用して瞬時にマイクロ乳化。",
+                s4_title: "STEP 4 - プレス",
+                s4_desc: "顔に押し当てるようにし、保護されたペプチドが層々へと浸透するのを感じてください。",
+                ft_1_title: "製品の属性",
+                ft_1_desc: "本製品は「一般化粧品」に分類されます。成分のメカニズムは科学文献と実験データに基づきます。",
+                ft_2_title: "国際認証と保証",
+                ft_2_desc: "ISO 22716 / GMP 認証工場で生産。研究開発センターと協力し、極めて高い品質と安定性を保証。",
+                ft_3_title: "品質の約束",
+                ft_3_desc: "初めて使用する際はパッチテストをお勧めします。涼しく乾燥した場所に保管してください。",
+                ft_copy: "EssZenbio (臻萃研) <br>ハイエンド科学抽出 × 生体模倣スキンケア"
+            },
+            "ko": {
+                main_title: "에센젠바이오 (臻萃研)",
+                sub_title: "하이엔드 제품 매트릭스 및 생체 모방 기술",
+                desc_title: "과학적 추출에서 정밀 타겟팅까지: 복제 불가능한 기술 장벽",
+                n_home: "홈",
+                tech_h3: "높은 생체 이용률 전달 기술 (Biomimetic Delivery)",
+                sci_h4: "과학적 관점: 'AQUA'와 'OLEA'가 사용 직전에 융합되어야 하는 이유?",
+                sci_p1: "피부 과학에서 기존 스킨케어는 물과 기름을 섞기 위해 '화학 계면활성제(유화제)'에 의존합니다. 하지만 지질 구조를 파괴하는 화학 물질의 장기 사용은 각질층을 손상시키고 민감성과 만성 염증을 유발합니다.",
+                sci_p2: "전통적인 화학 유화제의 한계를 돌파했습니다. 스킨케어는 번거로운 덧바름이 아니라, <strong class='text-brand-700'>피부가 완전히 인식할 수 있는 생체 모방 담체(Biomimetic Carrier)를 구축하는 것</strong>이어야 합니다.",
+                sci_p3: "우리는 수분 통로를 제공하는 <strong class='text-gray-900'>[AQUA]</strong>와 지질을 재구성하는 <strong class='text-gray-900'>[OLEA]</strong>를 분리합니다. 손바닥에서 1:1로 섞고, 타겟 에센스를 더해 <strong class='text-brand-700'>체온과 물리적 마찰을 이용하는 순간</strong> 친수성 및 친유성 활성 성분을 모두 감싸는 '마이크로 에멀젼'이 형성됩니다.",
+                sci_p4: "순식간에 생성된 이 담체는 인체의 천연 '피지막'과 극도로 유사합니다. 피부의 방어 기제를 속이고, 펩타이드 신호를 분해로부터 보호하며, 고활성 에센스를 진피층으로 안전하게 전달하여 <strong class='text-brand-700 font-serif'>1+1+1 > 3</strong>의 임상급 생체 이용률을 실현합니다.",
+                f1_title: "생체 모방 베이스 구축",
+                f1_desc: "[AQUA]와 [OLEA]를 1:1로 사용하여 완벽한 생체 모방 피지막을 구축하고 각질을 유연하게 합니다.",
+                f2_title: "활성 타겟 정밀 주입",
+                f2_desc: "AI 데이터 또는 개인의 필요에 따라 고순도 [PLENA], [ROSIDA], [Qi], [AUREA] 에센스를 주입합니다.",
+                f3_title: "물리적 미세 유화",
+                f3_desc: "손바닥 온도의 물리적 마찰을 이용하여 순식간에 미세 에멀젼 담체를 형성합니다.",
+                f4_title: "진피층 고효율 전달",
+                f4_desc: "화학 유화제의 방해를 피해 특허 받은 추출 성분 한 방울 한 방울을 피부 깊숙이 전달합니다.",
+                core_ritual_title: "✦ 핵심 리추얼: 물리적 유화 기술 ✦",
+                p1_h2: "Ⅰ. 기술 장벽 구축: 분자 단위 정밀 변환",
+                p1_h3: "Technology Pillar: 식물 추출의 한계 돌파",
+                p1_desc: "당사의 핵심 경쟁력은 하이엔드 '정밀 추출 및 변환 기술'에 있습니다. 고분자 흡수 불가, 고활성 알레르기 유발이라는 업계의 오랜 과제를 해결하여 임상급 생체 이용률을 보장합니다.",
+                b1_label: "기술 장벽 01",
+                b1_title: "진세노사이드 정밀 가수분해 변환 (CK)",
+                b1_tag1: "분자량 극소화 <span class='font-serif'>622 Da</span>",
+                b1_tag2: "황금 변환 농도 <span class='font-serif'>1.28 mg/g</span>",
+                b1_p: "<strong class='text-gray-900'>표적 효소 절단:</strong> 기존 진세노사이드는 표피에만 머물렀습니다. 표적 효소 기술을 통해 거대 분자를 극소형 Compound K (CK)로 정밀하게 절단하여 높은 장벽을 구축합니다:",
+                b1_h5: "CK 사포닌 임상 타겟팅",
+                b1_l1: "<strong class='text-gray-800'>콜라겐 관리:</strong> 섬유아세포를 표적으로 활성화하여 주름 깊이를 줄입니다.",
+                b1_l2: "<strong class='text-gray-800'>내인성 히알루론산:</strong> HAS2 유전자 발현을 상향 조절하여 수분량을 증가시킵니다.",
+                b1_l3: "<strong class='text-gray-800'>티로시나아제 억제:</strong> 멜라닌 합성 경로를 차단합니다.",
+                b2_label: "기술 장벽 02",
+                b2_title: "로열젤리 단백질 둔감화 및 미세 분자화",
+                b2_tag1: "미세 분자화 <span class='font-serif'>< 3000 Da</span>",
+                b2_tag2: "둔감화 펩타이드 및 10-HDA",
+                b2_p: "천연 로열젤리는 거대 단백질로 인해 흡수하기 어렵고 알레르기를 유발하기 쉽습니다.<br><br>🛡️ <strong class='text-gray-900'>전문 둔감화:</strong> 효소로 알레르겐을 차단하여 민감한 피부도 사용 가능합니다.<br>🚀 <strong class='text-gray-900'>단쇄 펩타이드:</strong> 지질 장벽을 통과할 수 있는 극소 분자 펩타이드로 정밀하게 재단합니다.",
+                b2_h5: "핵심 활성: 로열젤리산 (10-HDA)",
+                b2_l1: "<strong class='text-gray-800'>섬유아세포 표적:</strong> TGF 분비를 촉진하여 콜라겐 신생을 강력하게 자극합니다.",
+                b2_l2: "<strong class='text-gray-800'>장벽 재건 표적:</strong> 필라그린 발현을 상향 조절하여 보습력을 강화합니다.",
+                b2_l3: "<strong class='text-gray-800'>광범위 항균:</strong> 여드름 유발균에 대한 억제 효과가 뛰어납니다.",
+                b3_label: "기술 장벽 03",
+                b3_title: "씨벅톤 지질 재구성 및 이상 적응성",
+                b3_tag1: "Omega-7 생체 모방 복구",
+                b3_p: "<strong class='text-gray-900'>피지막 상동 지질:</strong> 희귀한 Ω-7을 함유하여 인간 피지와 구조적으로 겹치며 손상된 장벽을 완벽하게 복구합니다.<br><br><strong class='text-gray-900'>이상 높은 이용률:</strong> 친수성(비타민C)과 친유성(Ω-7)을 동시에 갖추고 있습니다.",
+                b3_l1: "<strong class='text-gray-800'>듀얼 가이드 시너지:</strong> 친수성 폴리페놀은 수분상에서 항산화 작용을 하고, 친유성 Ω-7은 유분상에서 지질을 복구합니다.",
+                b3_l2: "<strong class='text-gray-800'>콜라겐 시너지:</strong> 풍부한 비타민 C가 MMP 분해 효소에 대항하는 조효소로 작용합니다.",
+                p2_h2: "Ⅱ. 필수 베이스: 오일과 수분의 듀얼 리드",
+                p2_h3: "통로 개방 및 생체 모방 방어",
+                p2_desc: "화학 증점제를 배제한 스킨케어의 출발점. [AQUA]가 수분 침투 통로를 제공하고, [OLEA]가 유분으로 수분을 잠급니다.",
+                a_title: "[AQUA] 프리 에센스",
+                a_tag: "생체 모방 활성화",
+                a_p1: "<strong class='text-gray-900'>작용 타겟:</strong> 즉각적으로 각질을 부드럽게 하여 수분 통로를 엽니다. 수용성 성분의 깊은 침투를 유도합니다.",
+                a_p2: "<strong class='text-gray-900'>성분:</strong> 저분자 히알루론산, AQUALANCE, 감초 추출물.",
+                o_title: "[OLEA] 프리 에센스 오일",
+                o_tag: "생체 모방 재구성",
+                o_p1: "<strong class='text-gray-900'>작용 타겟:</strong> 천연 피지를 모방하여 각질 틈을 메웁니다. 지용성 활성 물질을 감싸고 방어막을 형성합니다.",
+                o_p2: "<strong class='text-gray-900'>성분:</strong> 엑스트라 버진 올리브 오일, 세라마이드.",
+                p2_bottom: "핵심 베이스: 1:1 생체 모방 균형 &nbsp;✦&nbsp; 피지막 주요 구조",
+                p3_h2: "Ⅲ. 표적 도입 분석",
+                p3_h3: "다양한 피부 상태에 대응하는 하이엔드 블렌드",
+                p3_desc: "건강한 생체 모방 베이스에 고순도 효능 에센스 1~2방울을 더해 1+1+1 > 3의 시너지 효과를 발휘합니다.",
+                p_title: "[PLENA] 허니 모이스처 에센스",
+                p_tag1: "복구 / 브라이트닝",
+                p_tag2: "구조적 복구",
+                p_h5: "메디컬 등급 둔감화 복구",
+                p_desc: "스트레스로 인한 피부 장벽 손상에 대한 심층 구조적 보충을 통해 염증을 개선합니다.",
+                p_l1: "<strong class='text-gray-900'>주요 성분:</strong> 로열젤리 펩타이드, 씨벅톤 추출물, 3중 탄력 인자.",
+                p_l2: "<strong class='text-gray-900'>경쟁력:</strong> 순한 효소로 알레르겐을 절단. 10-HDA가 콜라겐 합성을 타겟팅합니다.",
+                p_l3: "<strong class='text-gray-900'>유화 메커니즘:</strong> 담체에 감싸인 미세 펩타이드가 피로 염증을 정확히 퇴치합니다.",
+                r_title: "[ROSIDA] 워터리 에센스",
+                r_tag1: "맑음 / 브라이트닝",
+                r_tag2: "유수분 균형",
+                r_h5: "미백 알레르기를 돌파하는 이중 방어",
+                r_desc: "칙칙함과 장벽의 취약성이 공존하는 피부에 '미백+복구'의 충돌 없는 블렌드를 제공합니다.",
+                r_l1: "<strong class='text-gray-900'>주요 성분:</strong> 트라넥삼산, 로열젤리 미세 펩타이드, 워터리 밸런스 인자.",
+                r_l2: "<strong class='text-gray-900'>경쟁력:</strong> 펩타이드가 영양을 제공하고 트라넥삼산이 멜라닌을 차단하며 세포 복구를 진행합니다.",
+                r_l3: "<strong class='text-gray-900'>유화 메커니즘:</strong> [OLEA]의 세라마이드와 결합하여 각질층을 복구하며 칙칙함을 방어합니다.",
+                q_title: "[Qi] 퍼밍 에센스",
+                q_tag1: "탄력 / 주름 개선",
+                q_tag2: "플래그십 안티에이징",
+                q_h5: "진피층 복구 레이더와 시간 역전",
+                q_desc: "노화를 늦추고 탄력을 강화하는 최고급 허브 추출물과 현대 펩타이드 의학의 결합.",
+                q_l1: "<strong class='text-gray-900'>주요 성분:</strong> 가수분해 진세노사이드, 특허 Matrixyl 펜타펩타이드, 병풀.",
+                q_l2: "<strong class='text-gray-900'>경쟁력:</strong> CK 사포닌이 HAS2를 상향 조절. Matrixyl이 진피-표피 접합부(DEJ)를 강화합니다.",
+                q_l3: "<strong class='text-gray-900'>유화 메커니즘:</strong> 오일 베이스가 펩타이드 신호를 보호하여 진피층까지 도달하게 하고 주름을 채워줍니다.",
+                u_title: "[AUREA] 글로우 모이스처 오일",
+                u_tag1: "극강 보습 / 복구",
+                u_tag2: "앰버 등급 지질 봉인",
+                u_h5: "심층 지질 보충 및 장벽 재구성",
+                u_desc: "미용 시술 후, 극건성 및 성숙한 피부에 가장 깊은 구조적 피지막 재건을 제공합니다.",
+                u_l1: "<strong class='text-gray-900'>주요 성분:</strong> 씨벅톤 오일(Ω-7), 피토스테롤, 세라마이드.",
+                u_l2: "<strong class='text-gray-900'>경쟁력:</strong> 복합 지질 완벽 모방. 세라마이드가 수분을 잡고, 피토스테롤이 이중막을 안정시키며, Ω-7이 안티에이징을 지원.",
+                u_l3: "<strong class='text-gray-900'>유화 메커니즘:</strong> [OLEA]와 협력하여 표피에 장벽을 형성하고 지질과 수분을 완벽하게 봉인합니다.",
+                ritual_h2: "전문적인 사용 리추얼",
+                ritual_desc: "화학 증점제를 배제하고 통제권을 소비자에게 돌려주어<br class='hidden md:block'>1+1+1 > 3의 궁극적인 생체 이용률을 달성합니다.",
+                s1_title: "STEP 1 - 적량",
+                s1_desc: "손바닥에 [AQUA]와 [OLEA]를 1:1로 덜어 생체 모방 담체를 만듭니다.",
+                s2_title: "STEP 2 - 시너지",
+                s2_desc: "피부 필요에 따라 고농축 타겟 활성 에센스를 1~2방울 추가합니다.",
+                s3_title: "STEP 3 - 유화",
+                s3_desc: "양손을 비벼 손바닥 온도와 마찰로 즉시 미세 유화시킵니다.",
+                s4_title: "STEP 4 - 프레스",
+                s4_desc: "얼굴에 누르듯이 발라 보호된 펩타이드가 장애물 없이 침투하는 것을 느낍니다.",
+                ft_1_title: "제품 속성 성명",
+                ft_1_desc: "본 제품은 '일반 화장품'으로 분류되며 일상적인 스킨케어용입니다. 핵심 성분의 메커니즘은 과학 문헌을 기반으로 합니다.",
+                ft_2_title: "국제 인증",
+                ft_2_desc: "ISO 22716 / GMP 인증 공장에서 생산. 연구 센터와 협력하여 최고의 품질과 안정성을 보장합니다.",
+                ft_3_title: "품질 약속",
+                ft_3_desc: "처음 사용 시 귀 뒤에 테스트하는 것을 권장합니다. 상처 부위를 피하고 서늘하고 건조한 곳에 보관하십시오.",
+                ft_copy: "에센젠바이오 (臻萃研) <br>하이엔드 과학 추출 × 생체 모방 스킨케어"
+            },
+            "vi": {
+                main_title: "EssZenbio (臻萃研)",
+                sub_title: "Ma trận sản phẩm cao cấp & Công nghệ mô phỏng sinh học",
+                desc_title: "Từ chiết xuất khoa học đến mục tiêu chính xác: Rào cản công nghệ không thể sao chép",
+                n_home: "Trang chủ",
+                tech_h3: "Hệ thống dẫn truyền sinh khả dụng cao (Biomimetic Delivery)",
+                sci_h4: "Khoa học: Tại sao 'AQUA' & 'OLEA' phải kết hợp vào giây cuối cùng?",
+                sci_p1: "Trong da liễu, các sản phẩm chăm sóc da thông thường dựa vào 'chất nhũ hóa hóa học' để trộn nước và dầu. Việc sử dụng lâu dài các hóa chất khắc nghiệt này sẽ phá vỡ cấu trúc lipid, làm hỏng lớp sừng và gây viêm mãn tính.",
+                sci_p2: "Vượt qua giới hạn của chất nhũ hóa truyền thống. Chăm sóc da không nên là sự xếp lớp cồng kềnh. Nó nên xây dựng một <strong class='text-brand-700'>Hệ thống dẫn truyền mô phỏng sinh học (Biomimetic Carrier)</strong> được da nhận diện hoàn toàn.",
+                sci_p3: "Chúng tôi kiên quyết tách biệt <strong class='text-gray-900'>[AQUA]</strong> (kênh nước) và <strong class='text-gray-900'>[OLEA]</strong> (tái tạo lipid). Chỉ khi bạn trộn chúng 1:1 trong lòng bàn tay, thêm tinh chất, và <strong class='text-brand-700'>sử dụng nhiệt độ cơ thể cùng ma sát vật lý</strong>, một 'Nhũ tương vi mô' (Microemulsion) mới được hình thành.",
+                sci_p4: "Hệ thống mô phỏng sinh học được tạo ra ngay lập tức này bắt chước lớp 'màng hydrolipid' của con người. Nó vượt qua lớp phòng thủ của da, bảo vệ các peptide dễ vỡ và đưa tinh chất hoạt tính cao đến lớp hạ bì một cách liền mạch, đạt sinh khả dụng lâm sàng <strong class='text-brand-700 font-serif'>1+1+1 > 3</strong>.",
+                f1_title: "Nền tảng mô phỏng sinh học",
+                f1_desc: "Trộn [AQUA] & [OLEA] 1:1 để xây dựng màng bã nhờn hoàn hảo, làm mềm lớp sừng tức thì.",
+                f2_title: "Truyền tinh chất mục tiêu",
+                f2_desc: "Dựa trên dữ liệu AI hoặc nhu cầu cá nhân, nhỏ thêm 1-2 giọt tinh chất [PLENA], [ROSIDA], [Qi], [AUREA].",
+                f3_title: "Nhũ hóa vi mô vật lý",
+                f3_desc: "Sử dụng nhiệt độ lòng bàn tay và ma sát để tạo thành nhũ tương vi mô ngay lập tức.",
+                f4_title: "Tiến sâu trực tiếp vào hạ bì",
+                f4_desc: "Bỏ qua chất nhũ hóa nặng, đảm bảo chiết xuất độc quyền tiến thẳng vào đáy da.",
+                core_ritual_title: "✦ Nghi thức cốt lõi: Công nghệ nhũ hóa vật lý ✦",
+                p1_h2: "I. Rào cản công nghệ: Chuyển đổi chính xác phân tử",
+                p1_h3: "Technology Pillar: Đột phá giới hạn chiết xuất thực vật",
+                p1_desc: "Sức mạnh cốt lõi của EssZenbio nằm ở 'Công nghệ chiết xuất & chuyển đổi chính xác'. Giải quyết các điểm yếu của ngành: phân tử lớn khó hấp thụ và hoạt chất mạnh dễ gây dị ứng, đảm bảo sinh khả dụng cấp lâm sàng.",
+                b1_label: "Rào cản 01",
+                b1_title: "Thủy phân chính xác Ginsenoside (CK)",
+                b1_tag1: "Vi phân tử hóa <span class='font-serif'>622 Da</span>",
+                b1_tag2: "Nồng độ vàng <span class='font-serif'>1.28 mg/g</span>",
+                b1_p: "<strong class='text-gray-900'>Cắt enzyme nhắm mục tiêu:</strong> Ginsenoside truyền thống chỉ ở biểu bì. Chúng tôi sử dụng thủy phân enzyme để cắt chính xác chúng thành Compound K (CK) cực nhỏ:",
+                b1_h5: "Mục tiêu lâm sàng của CK Saponin",
+                b1_l1: "<strong class='text-gray-800'>Quản lý Collagen:</strong> Nhắm mục tiêu nguyên bào sợi, giảm độ sâu nếp nhăn.",
+                b1_l2: "<strong class='text-gray-800'>HA nội sinh:</strong> Tăng biểu hiện gen HAS2 để tăng độ ẩm từ bên trong.",
+                b1_l3: "<strong class='text-gray-800'>Ức chế Tyrosinase:</strong> Giảm hoạt tính để chặn tổng hợp melanin.",
+                b2_label: "Rào cản 02",
+                b2_title: "Khử mẫn cảm Sữa ong chúa & Vi phân tử hóa",
+                b2_tag1: "Vi phân tử hóa <span class='font-serif'>< 3000 Da</span>",
+                b2_tag2: "Peptide khử mẫn cảm & 10-HDA",
+                b2_p: "Sữa ong chúa tự nhiên rất bổ dưỡng nhưng dễ gây dị ứng và khó hấp thụ.<br><br>🛡️ <strong class='text-gray-900'>Khử mẫn cảm:</strong> Enzyme cắt chất gây dị ứng, an toàn cho da sau thẩm mỹ y tế.<br>🚀 <strong class='text-gray-900'>Peptide chuỗi ngắn:</strong> Vi peptide dễ dàng xuyên qua màng lipid.",
+                b2_h5: "Hoạt chất cốt lõi: Axit Sữa ong chúa (10-HDA)",
+                b2_l1: "<strong class='text-gray-800'>Nguyên bào sợi:</strong> Thúc đẩy tiết TGF kích thích tăng sinh collagen.",
+                b2_l2: "<strong class='text-gray-800'>Tái tạo hàng rào:</strong> Tăng biểu hiện Filaggrin để củng cố dưỡng ẩm.",
+                b2_l3: "<strong class='text-gray-800'>Kháng khuẩn:</strong> Ức chế vi khuẩn gây mụn (C. acnes) tuyệt vời.",
+                b3_label: "Rào cản 03",
+                b3_title: "Tái cấu trúc Hắc mai biển & Khả năng thích ứng hai pha",
+                b3_tag1: "Phục hồi mô phỏng sinh học Omega-7",
+                b3_p: "<strong class='text-gray-900'>Tương đồng Hydrolipid:</strong> Chứa Ω-7 hiếm, cấu trúc trùng khớp với bã nhờn con người để phục hồi hàng rào liền mạch.<br><br><strong class='text-gray-900'>Sử dụng hai pha:</strong> Có cả tính ưa nước (Vit C) và tính ưa mỡ (Ω-7).",
+                b3_l1: "<strong class='text-gray-800'>Hệ thống dẫn truyền kép:</strong> Polyphenol ưa nước hòa vào pha nước; Ω-7 ưa mỡ hòa vào pha dầu.",
+                b3_l2: "<strong class='text-gray-800'>Hiệp đồng Collagen:</strong> Vitamin C hoạt động như coenzyme chính chống lại enzyme MMPs.",
+                p2_h2: "II. Nền tảng bắt buộc: Điều hướng kép",
+                p2_h3: "Mở kênh và Phòng thủ mô phỏng sinh học",
+                p2_desc: "Điểm khởi đầu của mọi quy trình, loại bỏ chất làm đặc hóa học. [AQUA] cung cấp kênh hydrat hóa; [OLEA] cung cấp lớp khóa ẩm lipid.",
+                a_title: "[AQUA] Tinh chất tiền đạo",
+                a_tag: "Kích hoạt mô phỏng sinh học",
+                a_p1: "<strong class='text-gray-900'>Cơ chế:</strong> Làm mềm lớp sừng tức thì và mở kênh nước. Mang các thành phần ưa nước thâm nhập sâu.",
+                a_p2: "<strong class='text-gray-900'>Thành phần:</strong> Axit Hyaluronic vi phân tử, AQUALANCE, Chiết xuất cam thảo.",
+                o_title: "[OLEA] Dầu tinh chất tiền đạo",
+                o_tag: "Tái tạo mô phỏng sinh học",
+                o_p1: "<strong class='text-gray-900'>Cơ chế:</strong> Mô phỏng chính xác bã nhờn tự nhiên lấp đầy khoảng trống tế bào. Bao bọc hoạt chất ưa mỡ và tạo lớp phòng thủ.",
+                o_p2: "<strong class='text-gray-900'>Thành phần:</strong> Dầu Oliu nguyên sinh, Ceramides.",
+                p2_bottom: "Nền tảng cốt lõi: Cân bằng 1:1 &nbsp;✦&nbsp; Cấu trúc màng Hydrolipid",
+                p3_h2: "III. Tinh chất mục tiêu",
+                p3_h3: "Pha trộn cao cấp cho các tình trạng da khác nhau",
+                p3_desc: "Trên lớp nền mô phỏng sinh học, thêm 1-2 giọt tinh chất siêu tinh khiết để giải phóng hiệu quả sửa chữa hiệp đồng 1+1+1 > 3.",
+                p_title: "[PLENA] Tinh chất dưỡng ẩm",
+                p_tag1: "Phục hồi / Làm sáng",
+                p_tag2: "Phục hồi cấu trúc",
+                p_h5: "Phục hồi khử mẫn cảm cấp y tế",
+                p_desc: "Bổ sung cấu trúc sâu cho hàng rào da tổn thương do căng thẳng, cải thiện mạnh mẽ tình trạng viêm.",
+                p_l1: "<strong class='text-gray-900'>Thành phần:</strong> Peptide sữa ong chúa, Chiết xuất hắc mai biển, Yếu tố săn chắc.",
+                p_l2: "<strong class='text-gray-900'>Độc quyền:</strong> Enzyme dịu nhẹ cắt nhóm gây dị ứng. 10-HDA nhắm mục tiêu tổng hợp collagen.",
+                p_l3: "<strong class='text-gray-900'>Cơ chế:</strong> Vi peptide được bao bọc triệt tiêu chính xác chứng viêm do mệt mỏi.",
+                r_title: "[ROSIDA] Tinh chất nước",
+                r_tag1: "Làm sáng / Trong trẻo",
+                r_tag2: "Cân bằng Hydrolipid",
+                r_h5: "Phòng thủ kép đột phá làm trắng",
+                r_desc: "Cung cấp công thức 'Làm trắng + Phục hồi' không xung đột cho làn da xỉn màu, mỏng manh.",
+                r_l1: "<strong class='text-gray-900'>Thành phần:</strong> Axit Tranexamic, Vi peptide sữa ong chúa, Yếu tố cân bằng nước.",
+                r_l2: "<strong class='text-gray-900'>Độc quyền:</strong> Peptide cung cấp dinh dưỡng trong khi Axit Tranexamic chặn hắc tố và sửa chữa ở cấp độ tế bào.",
+                r_l3: "<strong class='text-gray-900'>Cơ chế:</strong> Kết hợp với ceramide của [OLEA] để phục hồi lớp sừng, bảo vệ khỏi sự xỉn màu một cách nhẹ nhàng.",
+                q_title: "[Qi] Tinh chất săn chắc",
+                q_tag1: "Săn chắc / Xóa nhăn",
+                q_tag2: "Chống lão hóa hàng đầu",
+                q_h5: "Radar phục hồi hạ bì & Đảo ngược thời gian",
+                q_desc: "Trì hoãn lão hóa trưởng thành và củng cố khả năng phục hồi. Một kiệt tác của chiết xuất thực vật và peptide hiện đại.",
+                q_l1: "<strong class='text-gray-900'>Thành phần:</strong> Ginsenoside thủy phân, Matrixyl Pentapeptide cấp bằng sáng chế, Rau má.",
+                q_l2: "<strong class='text-gray-900'>Độc quyền:</strong> Saponin CK điều chỉnh tăng HAS2 tạo HA. Matrixyl nhắm mục tiêu và củng cố vùng nối DEJ.",
+                q_l3: "<strong class='text-gray-900'>Cơ chế:</strong> Nền dầu bảo vệ tín hiệu peptide mỏng manh, đảm bảo truyền đến hạ bì để làm đầy nếp nhăn.",
+                u_title: "[AUREA] Dầu tinh chất dưỡng sáng",
+                u_tag1: "Dưỡng ẩm sâu",
+                u_tag2: "Khóa lipid cấp độ hổ phách",
+                u_h5: "Bổ sung lipid sâu",
+                u_desc: "Cung cấp khả năng tái tạo màng hydrolipid cấu trúc sâu nhất cho da sau quá trình thẩm mỹ, cực khô và trưởng thành.",
+                u_l1: "<strong class='text-gray-900'>Thành phần:</strong> Dầu hắc mai biển (Ω-7), Phytosterol, Ceramides.",
+                u_l2: "<strong class='text-gray-900'>Độc quyền:</strong> Mô phỏng hoàn hảo lipid phức hợp. Ceramides giữ nước, phytosterol ổn định màng kép, Ω-7 chống lão hóa.",
+                u_l3: "<strong class='text-gray-900'>Cơ chế:</strong> Phối hợp với [OLEA] tạo thành một hàng rào phát quang, khóa hoàn hảo lipid và độ ẩm.",
+                ritual_h2: "Nghi thức chuyên nghiệp",
+                ritual_desc: "Từ bỏ chất làm đặc hóa học, trả lại quyền kiểm soát cho bạn, <br class='hidden md:block'>đạt được sinh khả dụng 1+1+1 > 3 tối thượng.",
+                s1_title: "BƯỚC 1 - Lấy lượng",
+                s1_desc: "Cho [AQUA] & [OLEA] vào lòng bàn tay, tỷ lệ 1:1, thiết lập chất mang mô phỏng sinh học.",
+                s2_title: "BƯỚC 2 - Cộng hưởng",
+                s2_desc: "Thêm 1-2 giọt tinh chất hoạt tính mục tiêu dựa trên nhu cầu của da.",
+                s3_title: "BƯỚC 3 - Nhũ hóa",
+                s3_desc: "Xoa hai bàn tay vào nhau, sử dụng nhiệt độ cơ thể và ma sát để tạo nhũ tương vi mô ngay lập tức.",
+                s4_title: "BƯỚC 4 - Áp nhẹ",
+                s4_desc: "Ấn nhẹ lên mặt, trải nghiệm sự thẩm thấu không bị cản trở của các peptide được bảo vệ.",
+                ft_1_title: "Thuộc tính sản phẩm",
+                ft_1_desc: "Được phân loại là 'Mỹ phẩm chung' để chăm sóc da hàng ngày. Các cơ chế được đề cập dựa trên tài liệu khoa học.",
+                ft_2_title: "Chứng nhận quốc tế",
+                ft_2_desc: "Sản xuất tại cơ sở đạt chứng nhận ISO 22716 / GMP hợp tác với các trung tâm R&D của ngành.",
+                ft_3_title: "Cam kết chất lượng",
+                ft_3_desc: "Nên thử áp dụng ở một vùng nhỏ cho lần sử dụng đầu tiên. Bảo quản nơi khô ráo, thoáng mát để duy trì hiệu quả của peptide.",
+                ft_copy: "EssZenbio (臻萃研) <br>Dược mỹ phẩm cao cấp × Thẩm mỹ chăm sóc da mô phỏng sinh học"
+            },
+            "th": {
+                main_title: "เอสเซนไบโอ (EssZenbio)",
+                sub_title: "ผลิตภัณฑ์ระดับไฮเอนด์และเทคโนโลยีฐานไบโอมิเมติก",
+                desc_title: "จากการสกัดทางวิทยาศาสตร์สู่เป้าหมายที่แม่นยำ: อุปสรรคทางเทคโนโลยีที่ไม่สามารถเลียนแบบได้",
+                n_home: "หน้าแรก",
+                tech_h3: "เทคโนโลยีพาหะที่มีชีวปริมาณออกฤทธิ์สูง (Biomimetic Delivery)",
+                sci_h4: "มุมมองทางวิทยาศาสตร์: ทำไม 'AQUA' และ 'OLEA' ต้องผสมกันในวินาทีสุดท้าย?",
+                sci_p1: "ในวิทยาศาสตร์ผิวหนัง ผลิตภัณฑ์ดูแลผิวแบบดั้งเดิมมักใช้ 'สารลดแรงตึงผิวเคมี' เพื่อผสมน้ำและน้ำมันเข้าด้วยกัน การใช้สารเคมีรุนแรงเหล่านี้ในระยะยาวจะทำลายโครงสร้างลิพิด ทำลายชั้น Stratum Corneum และกระตุ้นให้เกิดการอักเสบเรื้อรัง",
+                sci_p2: "ก้าวข้ามข้อจำกัดของอิมัลซิไฟเออร์เคมี การดูแลผิวไม่ควรเป็นการทาซ้อนทับที่ยุ่งยาก แต่ควรสร้าง <strong class='text-brand-700'>พาหะเลียนแบบชีวภาพ (Biomimetic Carrier)</strong> ที่ผิวรับรู้ได้อย่างสมบูรณ์",
+                sci_p3: "เรายืนหยัดที่จะแยก <strong class='text-gray-900'>[AQUA]</strong> (ช่องทางรับน้ำ) และ <strong class='text-gray-900'>[OLEA]</strong> (การสร้างลิพิดใหม่) ออกจากกัน จนกว่าคุณจะผสมกัน 1:1 ในฝ่ามือ หยดเอสเซนส์ลงไป และ <strong class='text-brand-700'>ใช้อุณหภูมิร่างกายบวกกับการเสียดสีทางกายภาพ</strong> เมื่อนั้น 'ไมโครอิมัลชัน' จึงจะก่อตัวขึ้น ห่อหุ้มสารออกฤทธิ์ทั้งหมดในพริบตา",
+                sci_p4: "พาหะที่สร้างขึ้นในพริบตานี้ เลียนแบบ 'ฟิล์มไฮโดรลิพิด' ของมนุษย์ มันหลบหลีกการป้องกันของผิว ปกป้องสัญญาณเปปไทด์จากการถูกสลาย และส่งเอสเซนส์ความเข้มข้นสูงเข้าสู่ชั้นหนังแท้อย่างปลอดภัย สร้างพลังซ่อมแซม <strong class='text-brand-700 font-serif'>1+1+1 > 3</strong> ในระดับคลินิก",
+                f1_title: "ฐานเลียนแบบชีวภาพ",
+                f1_desc: "ใช้ [AQUA] และ [OLEA] 1:1 สร้างฟิล์มซีบัมเลียนแบบ ทำให้ผิวอ่อนนุ่มทันที",
+                f2_title: "หยดสารออกฤทธิ์ตรงจุด",
+                f2_desc: "หยดเอสเซนส์ [PLENA], [ROSIDA], [Qi], [AUREA] ตามข้อมูล AI หรือความต้องการ",
+                f3_title: "ไมโครอิมัลชันทางกายภาพ",
+                f3_desc: "ใช้อุณหภูมิของฝ่ามือและการเสียดสีเพื่อสร้างพาหะไมโครอิมัลชันทันที",
+                f4_title: "ส่งตรงถึงหนังแท้อย่างมีประสิทธิภาพ",
+                f4_desc: "หลีกเลี่ยงอิมัลซิไฟเออร์เคมีหนัก ให้สารสกัดตรงเข้าสู่ส่วนลึกของผิว",
+                core_ritual_title: "✦ พิธีกรรมหลัก: เทคโนโลยีอิมัลชันทางกายภาพ ✦",
+                p1_h2: "I. อุปสรรคทางเทคโนโลยี: การแปลงระดับโมเลกุล",
+                p1_h3: "Technology Pillar : ทลายขีดจำกัดสารสกัดพืช",
+                p1_desc: "ความสามารถหลักของ EssZenbio อยู่ที่ 'เทคโนโลยีการสกัดและแปลงที่แม่นยำ' แก้ปัญหาในอุตสาหกรรม: โมเลกุลใหญ่ดูดซึมไม่ได้และสารออกฤทธิ์แรงทำให้เกิดภูมิแพ้ เพื่อให้ได้ผลระดับคลินิก",
+                b1_label: "อุปสรรค 01",
+                b1_title: "การไฮโดรไลซ์แม่นยำ Ginsenoside (CK)",
+                b1_tag1: "ลดขนาดโมเลกุล <span class='font-serif'>622 Da</span>",
+                b1_tag2: "ความเข้มข้นทองคำ <span class='font-serif'>1.28 mg/g</span>",
+                b1_p: "<strong class='text-gray-900'>การตัดด้วยเอนไซม์เฉพาะจุด:</strong> Ginsenoside แบบเดิมจะเกาะแค่ผิวชั้นนอก เราใช้เอนไซม์ตัดให้เป็น Compound K (CK) ขนาดจิ๋ว สร้างกำแพงที่ยากจะเลียนแบบ:",
+                b1_h5: "เป้าหมายทางคลินิกของ CK ซาโปนิน",
+                b1_l1: "<strong class='text-gray-800'>จัดการคอลลาเจน:</strong> พุ่งเป้าไปที่ไฟโบรบลาสต์ ลดความลึกของริ้วรอย",
+                b1_l2: "<strong class='text-gray-800'>HA ภายใน:</strong> กระตุ้นยีน HAS2 เพื่อเพิ่มความชุ่มชื้นจากภายใน",
+                b1_l3: "<strong class='text-gray-800'>ยับยั้งไทโรซิเนส:</strong> ลดการทำงานเพื่อสกัดกั้นการสร้างเมลานิน",
+                b2_label: "อุปสรรค 02",
+                b2_title: "ลดการแพ้นมผึ้งและทำเป็นโมเลกุลจิ๋ว",
+                b2_tag1: "โมเลกุลจิ๋ว <span class='font-serif'>< 3000 Da</span>",
+                b2_tag2: "เปปไทด์ลดภูมิแพ้ & 10-HDA",
+                b2_p: "นมผึ้งธรรมชาติมีคุณค่าสูงแต่ทำให้เกิดอาการแพ้และดูดซึมยาก<br><br>🛡️ <strong class='text-gray-900'>การลดภูมิแพ้:</strong> เอนไซม์ทำลายสารก่อภูมิแพ้ ปลอดภัยสำหรับผิวหลังทำหัตถการ<br>🚀 <strong class='text-gray-900'>เปปไทด์สายสั้น:</strong> ตัดแต่งให้ทะลุผ่านไขมันได้อย่างง่ายดาย",
+                b2_h5: "สารออกฤทธิ์หลัก: กรดนมผึ้ง (10-HDA)",
+                b2_l1: "<strong class='text-gray-800'>ไฟโบรบลาสต์:</strong> ส่งเสริมการหลั่ง TGF เพื่อกระตุ้นคอลลาเจน",
+                b2_l2: "<strong class='text-gray-800'>ฟื้นฟูเกราะป้องกัน:</strong> เพิ่มระดับ Filaggrin เพื่อเสริมความชุ่มชื้น",
+                b2_l3: "<strong class='text-gray-800'>ต้านแบคทีเรีย:</strong> ยับยั้งแบคทีเรียที่ทำให้เกิดสิวได้ดีเยี่ยม",
+                b3_label: "อุปสรรค 03",
+                b3_title: "การปรับโครงสร้าง Sea Buckthorn",
+                b3_tag1: "กลไกฟื้นฟูเลียนแบบชีวภาพ Omega-7",
+                b3_p: "<strong class='text-gray-900'>เหมือนฟิล์มไฮโดรลิพิด:</strong> มี Ω-7 หายาก โครงสร้างตรงกับซีบัมมนุษย์ ซ่อมแซมเกราะป้องกันอย่างไร้รอยต่อ<br><br><strong class='text-gray-900'>การใช้แบบสองเฟส:</strong> มีคุณสมบัติทั้งชอบน้ำ (Vit C) และชอบน้ำมัน (Ω-7)",
+                b3_l1: "<strong class='text-gray-800'>ระบบนำพาคู่:</strong> โพลีฟีนอลชอบน้ำผสมในน้ำ; Ω-7 ชอบน้ำมันผสมในน้ำมัน",
+                b3_l2: "<strong class='text-gray-800'>การทำงานร่วมกับคอลลาเจน:</strong> วิตามินซีทำหน้าที่เป็นโคเอนไซม์ต่อต้านเอนไซม์ MMPs",
+                p2_h2: "II. เบสที่จำเป็น: การนำพาสองทาง",
+                p2_h3: "เปิดช่องทางและการป้องกันแบบไบโอมิเมติก",
+                p2_desc: "จุดเริ่มต้นของการดูแลผิวทั้งหมด โดยไม่ใช้สารเคมีเพิ่มความหนืด 'AQUA' เปิดช่องทางน้ำ; 'OLEA' ให้การล็อกความชุ่มชื้น",
+                a_title: "[AQUA] พรี-เอสเซนส์",
+                a_tag: "การกระตุ้นเลียนแบบชีวภาพ",
+                a_p1: "<strong class='text-gray-900'>กลไก:</strong> ทำให้ผิวอ่อนนุ่มทันทีและเปิดช่องทางน้ำ นำพาส่วนผสมที่ละลายน้ำลงลึก",
+                a_p2: "<strong class='text-gray-900'>ส่วนผสม:</strong> ไฮยาลูโรนิกโมเลกุลเล็ก, AQUALANCE, สารสกัดชะเอมเทศ",
+                o_title: "[OLEA] พรี-เอสเซนส์ ออยล์",
+                o_tag: "การสร้างใหม่เลียนแบบชีวภาพ",
+                o_p1: "<strong class='text-gray-900'>กลไก:</strong> เลียนแบบซีบัมธรรมชาติเพื่อเติมเต็มช่องว่างเซลล์ ห่อหุ้มสารออกฤทธิ์และสร้างชั้นป้องกัน",
+                o_p2: "<strong class='text-gray-900'>ส่วนผสม:</strong> น้ำมันมะกอกบริสุทธิ์, เซราไมด์",
+                p2_bottom: "เบสหลัก: ความสมดุล 1:1 &nbsp;✦&nbsp; โครงสร้างฟิล์มไฮโดรลิพิด",
+                p3_h2: "III. เอสเซนส์ออกฤทธิ์ตรงจุด",
+                p3_h3: "การผสมผสานระดับสูงสำหรับสภาพผิวที่แตกต่างกัน",
+                p3_desc: "บนเบสไบโอมิเมติก เพิ่มเอสเซนส์บริสุทธิ์ 1-2 หยด เพื่อปลดปล่อยพลังการซ่อมแซม 1+1+1 > 3",
+                p_title: "[PLENA] ฮันนี่ มอยส์เจอร์",
+                p_tag1: "ฟื้นฟู / กระจ่างใส",
+                p_tag2: "การซ่อมแซมโครงสร้าง",
+                p_h5: "การซ่อมแซมระดับการแพทย์",
+                p_desc: "เติมเต็มโครงสร้างผิวที่เสียหายจากความเครียด ปรับปรุงการอักเสบอย่างมีประสิทธิภาพ",
+                p_l1: "<strong class='text-gray-900'>ส่วนผสม:</strong> เปปไทด์นมผึ้ง, สารสกัดซีบัคธอร์น, ปัจจัยความกระชับ",
+                p_l2: "<strong class='text-gray-900'>จุดเด่น:</strong> เอนไซม์อ่อนโยนตัดสารก่อภูมิแพ้ 10-HDA พุ่งเป้าไปที่การสร้างคอลลาเจน",
+                p_l3: "<strong class='text-gray-900'>กลไก:</strong> ไมโครเปปไทด์ที่ห่อหุ้มไว้จะระงับการอักเสบจากความเหนื่อยล้าได้อย่างแม่นยำ",
+                r_title: "[ROSIDA] วอเทอรี่ เอสเซนส์",
+                r_tag1: "กระจ่างใส / สดใส",
+                r_tag2: "สมดุลไฮโดรลิพิด",
+                r_h5: "ป้องกันคู่เพื่อผิวขาว",
+                r_desc: "สูตร 'ไวท์เทนนิ่ง + ซ่อมแซม' ที่ไม่ขัดแย้งกัน สำหรับผิวหมองคล้ำและบอบบาง",
+                r_l1: "<strong class='text-gray-900'>ส่วนผสม:</strong> Tranexamic Acid, เปปไทด์นมผึ้งจิ๋ว, ปัจจัยสมดุลน้ำ",
+                r_l2: "<strong class='text-gray-900'>จุดเด่น:</strong> เปปไทด์ให้สารอาหารในขณะที่ Tranexamic Acid บล็อกเมลานินและซ่อมแซมระดับเซลล์",
+                r_l3: "<strong class='text-gray-900'>กลไก:</strong> รวมกับเซราไมด์ [OLEA] ซ่อมแซมผิว ป้องกันความหมองคล้ำอย่างอ่อนโยน",
+                q_title: "[Qi] เฟิร์มมิ่ง เอสเซนส์",
+                q_tag1: "กระชับ / ลดริ้วรอย",
+                q_tag2: "ต่อต้านริ้วรอยสูงสุด",
+                q_h5: "เรดาร์ฟื้นฟูหนังแท้ & ย้อนเวลา",
+                q_desc: "ชะลอความชราและเสริมความยืดหยุ่น ผลงานชิ้นเอกของสารสกัดพืชและเปปไทด์สมัยใหม่",
+                q_l1: "<strong class='text-gray-900'>ส่วนผสม:</strong> Ginsenoside ไฮโดรไลซ์, Matrixyl Pentapeptide, ใบบัวบก",
+                q_l2: "<strong class='text-gray-900'>จุดเด่น:</strong> CK ซาโปนินเพิ่ม HAS2 เพื่อสร้าง HA Matrixyl เสริมสร้างจุดเชื่อมต่อ DEJ",
+                q_l3: "<strong class='text-gray-900'>กลไก:</strong> เบสน้ำมันปกป้องเปปไทด์ ส่งถึงชั้นหนังแท้เพื่อดันริ้วรอยให้ตื้นขึ้น",
+                u_title: "[AUREA] โกลว์ มอยส์เจอร์ ออยล์",
+                u_tag1: "ชุ่มชื้นขั้นสุด",
+                u_tag2: "ล็อกลิพิดระดับอำพัน",
+                u_h5: "เติมลิพิดล้ำลึก",
+                u_desc: "สร้างฟิล์มไฮโดรลิพิดระดับลึก สำหรับผิวหลังทำหัตถการ ผิวแห้งมาก และผิวผู้ใหญ่",
+                u_l1: "<strong class='text-gray-900'>ส่วนผสม:</strong> น้ำมันซีบัคธอร์น (Ω-7), ไฟโตสเตอรอล, เซราไมด์",
+                u_l2: "<strong class='text-gray-900'>จุดเด่น:</strong> เลียนแบบลิพิดที่สมบูรณ์แบบ เซราไมด์จับน้ำ ไฟโตสเตอรอลรักษาเสถียรภาพ Ω-7 ต้านริ้วรอย",
+                u_l3: "<strong class='text-gray-900'>กลไก:</strong> ทำงานร่วมกับ [OLEA] สร้างเกราะป้องกันที่เปล่งประกาย ล็อกลิพิดและความชุ่มชื้นอย่างสมบูรณ์",
+                ritual_h2: "พิธีกรรมระดับมืออาชีพ",
+                ritual_desc: "ทิ้งสารเคมีเพิ่มความหนืด คืนการควบคุมให้คุณ <br class='hidden md:block'>บรรลุชีวปริมาณออกฤทธิ์สูงสุด 1+1+1 > 3",
+                s1_title: "STEP 1 - ปริมาณ",
+                s1_desc: "จ่าย [AQUA] & [OLEA] ลงในฝ่ามือ อัตราส่วน 1:1 สร้างพาหะไบโอมิเมติก",
+                s2_title: "STEP 2 - ทวีคูณ",
+                s2_desc: "เพิ่มเซรั่มออกฤทธิ์ตรงจุด 1-2 หยด ตามความต้องการของผิว",
+                s3_title: "STEP 3 - อิมัลชัน",
+                s3_desc: "ถูมือเข้าด้วยกัน ใช้ความร้อนของร่างกายเพื่อสร้างไมโครอิมัลชันทันที",
+                s4_title: "STEP 4 - กดทับ",
+                s4_desc: "กดเบาๆ ลงบนใบหน้า สัมผัสการซึมซาบที่ไม่มีอุปสรรคของเปปไทด์ที่ได้รับการปกป้อง",
+                ft_1_title: "คำชี้แจงผลิตภัณฑ์",
+                ft_1_desc: "จัดเป็น 'เครื่องสำอางทั่วไป' สำหรับดูแลผิวประจำวัน กลไกอิงจากเอกสารทางวิทยาศาสตร์",
+                ft_2_title: "การรับรองระหว่างประเทศ",
+                ft_2_desc: "ผลิตในโรงงานที่ได้รับการรับรอง ISO 22716 / GMP ร่วมกับศูนย์ R&D ของอุตสาหกรรม",
+                ft_3_title: "คำมั่นสัญญาคุณภาพ",
+                ft_3_desc: "แนะนำให้ทดสอบภูมิแพ้ก่อนใช้ครั้งแรก เก็บในที่แห้งและเย็นเพื่อรักษาประสิทธิภาพของเปปไทด์",
+                ft_copy: "EssZenbio (臻萃研) <br>เวชสำอางระดับไฮเอนด์ × สุนทรียศาสตร์ไบโอมิเมติก"
+            }
+        };
+
+        const videoMap = {
+            "zh-TW": "按摩.mp4",
+            "zh-CN": "按摩.mp4",
+            "en": "揉搓_EN.mp4",
+            "ja": "揉搓_JP.mp4",
+            "ko": "揉搓_EN.mp4",
+            "vi": "揉搓_VI.mp4",
+            "th": "揉搓_TH.mp4"
+        };
+
+        const langSwitch = document.getElementById('langSwitch');
+
+        function updateContent(lang) {
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+            // Update document lang attribute
+            document.documentElement.lang = lang;
+
+            // 動態更新影片來源
+            const ritualVideo = document.getElementById('ritualVideo');
+            if (ritualVideo && videoMap[lang]) {
+                const sourceTag = ritualVideo.querySelector('source');
+                const currentSrc = sourceTag.getAttribute('src');
+                if (currentSrc !== videoMap[lang]) {
+                    sourceTag.setAttribute('src', videoMap[lang]);
+                    ritualVideo.load(); // 重新載入新影片
+                    ritualVideo.play().catch(e => console.log("Auto-play prevented:", e));
+                }
+            }
+        }
+
+        langSwitch.addEventListener('change', (e) => {
+            updateContent(e.target.value);
+        });
+
+        // 處理返回首頁，並帶上當前的語言參數
+        function returnHome(event) {
+            event.preventDefault();
+            const currentLang = document.documentElement.lang || 'zh-TW';
+            const targetUrl = encodeURI('臻萃研 EssZenbio 迎賓主頁.html') + '?lang=' + encodeURIComponent(currentLang);
+            
+            try {
+                window.location.href = targetUrl;
+            } catch (e) {
+                console.error("跳轉失敗 (可能在沙盒環境):", e);
+                alert("目前為預覽模式，請手動切換至「臻萃研 EssZenbio 迎賓主頁.html」");
+            }
+        }
+
+        // 頁面載入時，檢查 URL 參數設定語言
+        document.addEventListener("DOMContentLoaded", function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const langParam = urlParams.get('lang');
+
+            if (langParam && translations[langParam]) {
+                const langSwitch = document.getElementById('langSwitch');
+                if (langSwitch) {
+                    langSwitch.value = langParam; 
+                }
+                updateContent(langParam);
+            } else {
+                updateContent('zh-TW'); // 預設語系
+            }
+        });
+
+    </script>
+</body>
+</html>

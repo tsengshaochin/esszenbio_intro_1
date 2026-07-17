@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>臻萃研 EssZenbio：知性之旅</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans TC', sans-serif; -webkit-font-smoothing: antialiased; background-color: #f8fafc; overflow-x: hidden; }
+        .font-brand { font-family: 'Montserrat', 'Noto Sans TC', sans-serif; }
+        .welcome-bg { background-color: #064e3b; }
+        .welcome-glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .lang-btn.active { background-color: #10b981; color: white; border-color: #10b981; }
+        /* 預覽環境的彈出視窗設計 */
+        .preview-alert-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+            display: flex; align-items: center; justify-content: center; z-index: 1000;
+            opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+        }
+        .preview-alert-overlay.show { opacity: 1; pointer-events: auto; }
+        .preview-alert-box {
+            background: white; padding: 2rem; border-radius: 1rem; max-w: 24rem; width: 90%;
+            text-align: center; transform: scale(0.95); transition: transform 0.3s ease;
+        }
+        .preview-alert-overlay.show .preview-alert-box { transform: scale(1); }
+    </style>
+</head>
+<body class="text-slate-900 leading-relaxed">
+
+    <!-- 迎賓登陸頁 -->
+    <div id="welcome-section" class="fixed inset-0 z-50 welcome-bg text-white transition-opacity duration-700 overflow-y-auto flex items-center justify-center">
+        <!-- 背景裝飾 -->
+        <div class="fixed inset-0 pointer-events-none" style="background-image: radial-gradient(#10b981 1px, transparent 1px); background-size: 30px 30px; opacity: 0.15;"></div>
+        <div class="fixed top-0 right-0 w-96 h-96 bg-emerald-500/20 rounded-full blur-[100px] pointer-events-none"></div>
+        <div class="fixed bottom-0 left-0 w-96 h-96 bg-blue-500/20 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="container mx-auto px-4 relative z-10 flex flex-col items-center justify-center w-full">
+            <div class="text-center mb-6 md:mb-8 mt-4 md:mt-0">
+                <h1 class="text-4xl md:text-5xl font-brand font-extrabold tracking-tight mb-2">EssZenbio</h1>
+                <p class="text-emerald-400 font-bold tracking-[0.3em] uppercase text-sm">臻 萃 研</p>
+            </div>
+
+            <div class="welcome-glass rounded-3xl p-6 md:p-10 max-w-4xl w-full text-center shadow-2xl mb-8 transition-all duration-500" id="welcome-card">
+                <p id="w-desc" class="text-slate-200 text-sm md:text-base leading-relaxed font-light mb-6 md:mb-8 text-left md:text-center min-h-[120px]">
+                    <!-- 預設中文內容 -->
+                    我們 透過尖端生物科技, 與 精準配方 的研發 , 製程 ,完美結合。打破傳統保養品 ,「工廠預混」 模式，將技術創新 ,從分子級的精密萃取 , 延伸至分子轉化、活性隔離包裝 , 到突破屏障的 物理遞送系統，每一步都 經過國家級 實驗室驗證 具備科學數據支撐的 高效護膚生態, 將最純粹的能量，有效傳遞至您的肌底。<br><br>現在! 請 進入導讀介紹 ,開啟為您準備,  集 科學 , 健康 與 美麗 的知性之旅
+                </p>
+                <hr class="border-white/10 mb-6 w-1/2 mx-auto">
+                <p id="w-guide" class="text-emerald-300 text-sm font-bold tracking-widest uppercase mb-4 md:mb-6">請選擇您熟悉的語言開啟探索</p>
+
+                <!-- 語言選擇按鈕 -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 justify-center">
+                    <button onclick="selectWelcomeLang('zh-TW', this)" class="lang-btn active px-6 py-3 rounded-xl border border-white/20 hover:bg-white/10 transition-all font-bold text-sm">繁體中文</button>
+                    <button onclick="selectWelcomeLang('zh-CN', this)" class="lang-btn px-6 py-3 rounded-xl border border-white/20 hover:bg-white/10 transition-all font-bold text-sm">简体中文</button>
+                    <button onclick="selectWelcomeLang('en', this)" class="lang-btn px-6 py-3 rounded-xl border border-white/20 hover:bg-white/10 transition-all font-bold text-sm">English</button>
+                    <button onclick="selectWelcomeLang('ja', this)" class="lang-btn px-6 py-3 rounded-xl border border-white/20 hover:bg-white/10 transition-all font-bold text-sm">日本語</button>
+                    <button onclick="selectWelcomeLang('ko', this)" class="lang-btn px-6 py-3 rounded-xl border border-white/20 hover:bg-white/10 transition-all font-bold text-sm">한국어</button>
+                    <button onclick="selectWelcomeLang('vi', this)" class="lang-btn px-6 py-3 rounded-xl border border-white/20 hover:bg-white/10 transition-all font-bold text-sm">Tiếng Việt</button>
+                    <button onclick="selectWelcomeLang('th', this)" class="lang-btn px-6 py-3 rounded-xl border border-white/20 hover:bg-white/10 transition-all font-bold text-sm">ภาษาไทย</button>
+                </div>
+            </div>
+
+            <!-- 進入導讀按鈕 -->
+            <button onclick="enterMainHub()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-900 px-10 py-4 rounded-full font-bold text-lg shadow-[0_0_20px_rgba(16,185,129,0.4)] transition-all transform hover:scale-105 flex items-center gap-3">
+                <span id="w-enter">進入導讀介紹</span> <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- 預覽環境專用跳轉提示框 -->
+    <div id="previewAlert" class="preview-alert-overlay">
+        <div class="preview-alert-box">
+            <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fa-solid fa-triangle-exclamation text-3xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">模擬跳轉</h3>
+            <p class="text-sm text-slate-600 mb-6">
+                目標：<strong class="text-emerald-600">臻萃研 EssZenbio 科研解析13_2.html</strong><br>
+                參數：<strong id="langParamDisplay" class="text-emerald-600"></strong><br><br>
+                在正式伺服器環境中，頁面將會自動跳轉。
+            </p>
+            <button onclick="closeAlert()" class="px-6 py-2 bg-emerald-500 hover:bg-emerald-600 text-white rounded-lg font-bold transition-colors">我知道了</button>
+        </div>
+    </div>
+
+    <!-- 控制邏輯 -->
+    <script>
+        // 紀錄目前選擇的語系
+        let currentLang = 'zh-TW';
+        
+        // 全域語音播放器
+        let welcomeAudio = new Audio();
+
+        // 語系與對應 MP3 音檔對照表
+        const audioMap = {
+            'zh-TW': '中.mp3',
+            'zh-CN': '中.mp3',
+            'en': '英.mp3',
+            'ja': '日.mp3',
+            'ko': '韓.mp3',
+            'vi': '越.mp3',
+            'th': '泰.mp3'
+        };
+
+        // 迎賓頁各國語言文本
+        const welcomeData = {
+            'zh-TW': {
+                desc: "我們 透過尖端生物科技, 與 精準配方 的研發 , 製程 ,完美結合。打破傳統保養品 ,「工廠預混」 模式，將技術創新 ,從分子級的精密萃取 , 延伸至分子轉化、活性隔離包裝 , 到突破屏障的 物理遞送系統，每一步都 經過國家級 實驗室驗證 具備科學數據支撐的 高效護膚生態, 將最純粹的能量，有效傳遞至您的肌底。<br><br>現在! 請 進入導讀介紹 ,開啟為您準備,  集 科學 , 健康 與 美麗 的知性之旅",
+                guide: "請選擇您熟悉的語言開啟探索",
+                enter: "進入導讀介紹"
+            },
+            'zh-CN': {
+                desc: "我们 透过尖端生物科技, 与 精准配方 的研发 , 制程 ,完美结合。打破传统护肤品 ,「工厂预混」 模式，将技术创新 ,从分子级的精密萃取 , 延伸至分子转化、活性隔离包装 , 到突破屏障的 物理递送系统，每一步都 经过国家级 实验室验证 具备科学数据支撑的 高效护肤生态, 将最纯粹的能量，有效传递至您的肌底。<br><br>现在! 请 进入导读介绍 ,开启为您准备,  集 科学 , 健康 与 美丽 的知性之旅",
+                guide: "请选择您熟悉的语言开启探索",
+                enter: "进入导读介绍"
+            },
+            'en': {
+                desc: "We perfectly integrate cutting-edge biotechnology with precise formulation in R&D and manufacturing. Breaking the traditional skincare 'factory pre-mixed' model, we extend technological innovation from molecular-level precision extraction to molecular transformation, active isolated packaging, and physical delivery systems that break through barriers. Every step is verified by national-level laboratories, building a highly efficient skincare ecosystem supported by scientific data to effectively deliver the purest energy to your skin.<br><br>Now! Please enter the introduction and begin the intellectual journey of science, health, and beauty we have prepared for you.",
+                guide: "Please select your preferred language",
+                enter: "Enter Introduction"
+            },
+            'ja': {
+                desc: "私たちは、最先端のバイオテクノロジーと精密な処方の研究開発および製造プロセスを完璧に組み合わせています。従来のスキンケア製品の「工場での事前混合」モデルを打ち破り、分子レベルの精密抽出から分子変換、活性成分の隔離パッケージ、バリアを突破する物理的デリバリーシステムへと技術革新を広げています。すべての段階で国家レベルの研究所の検証を経て、科学的データに裏付けられた高効率なスキンケアエコシステムを構築し、最も純粋なエネルギーを肌の奥深くまで効果的に届けます。<br><br>さあ！ガイド紹介に入り、私たちがご用意した科学、健康、美の知的探求の旅を始めましょう。",
+                guide: "ご希望の言語を選択してください",
+                enter: "ガイド紹介へ"
+            },
+            'ko': {
+                desc: "우리는 첨단 생명공학과 정밀한 포뮬러의 연구 개발 및 제조 공정을 완벽하게 결합했습니다. 기존 스킨케어 제품의 '공장 사전 혼합' 방식을 탈피하여, 분자 수준의 정밀 추출부터 분자 변환, 활성 격리 포장, 장벽을 돌파하는 물리적 전달 시스템에 이르기까지 기술 혁신을 확장했습니다. 모든 단계는 국가 공인 연구소의 검증을 거쳤으며, 과학적 데이터가 뒷받침하는 고효율 스킨케어 생태계를 구축하여 가장 순수한 에너지를 피부 깊숙이 효과적으로 전달합니다.<br><br>이제! 가이드 소개로 들어가 우리가 준비한 과학, 건강, 아름다움이 집약된 지적 여행을 시작하세요.",
+                guide: "원하시는 언어를 선택하세요",
+                enter: "가이드 소개 입장"
+            },
+            'vi': {
+                desc: "Chúng tôi kết hợp hoàn hảo công nghệ sinh học tiên tiến với công thức chính xác trong quá trình R&D và sản xuất. Phá vỡ mô hình 'trộn sẵn tại nhà máy' truyền thống, chúng tôi mở rộng đổi mới từ chiết xuất chính xác cấp độ phân tử sang chuyển hóa phân tử, bao bì cách ly hoạt tính và hệ thống phân phối vật lý đột phá màng chắn. Mỗi bước đều được các phòng thí nghiệm cấp quốc gia kiểm chứng, xây dựng hệ sinh thái chăm sóc da hiệu quả cao với dữ liệu khoa học, truyền năng lượng thuần khiết nhất đến tận sâu làn da của bạn.<br><br>Bây giờ! Vui lòng vào phần giới thiệu, bắt đầu hành trình trí tuệ về khoa học, sức khỏe và sắc đẹp mà chúng tôi đã chuẩn bị cho bạn.",
+                guide: "Vui lòng chọn ngôn ngữ ưa thích của bạn",
+                enter: "Vào phần giới thiệu"
+            },
+            'th': {
+                desc: "เราผสมผสานเทคโนโลยีชีวภาพล้ำสมัยเข้ากับการวิจัยและการผลิตสูตรที่แม่นยำอย่างลงตัว ทำลายรูปแบบ 'การผสมล่วงหน้าในโรงงาน' ของผลิตภัณฑ์ดูแลผิวแบบดั้งเดิม โดยขยายนวัตกรรมตั้งแต่การสกัดที่แม่นยำระดับโมเลกุล ไปจนถึงการเปลี่ยนแปลงระดับโมเลกุล บรรจุภัณฑ์ที่แยกสารออกฤทธิ์ และระบบการส่งมอบทางกายภาพที่ทะลุทะลวงเกราะป้องกัน ทุกขั้นตอนได้รับการตรวจสอบโดยห้องปฏิบัติการระดับชาติ สร้างระบบนิเวศการดูแลผิวที่มีประสิทธิภาพสูงซึ่งได้รับการสนับสนุนจากข้อมูลทางวิทยาศาสตร์ เพื่อส่งมอบพลังงานที่บริสุทธิ์ที่สุดเข้าสู่ผิวของคุณอย่างมีประสิทธิภาพ<br><br>ตอนนี้! โปรดเข้าสู่บทนำ และเริ่มต้นการเดินทางทางปัญญาแห่งวิทยาศาสตร์ สุขภาพ และความงามที่เราเตรียมไว้สำหรับคุณ",
+                guide: "โปรดเลือกภาษาที่คุณคุ้นเคย",
+                enter: "เข้าสู่บทนำ"
+            }
+        };
+
+        // 更新介面文字的函數
+        function updateContent(lang) {
+            currentLang = lang;
+            const welcome = welcomeData[lang];
+            const card = document.getElementById('welcome-card');
+            
+            if (card && welcome) {
+                card.style.opacity = '0'; // 淡出
+                setTimeout(() => {
+                    document.getElementById('w-desc').innerHTML = welcome.desc;
+                    document.getElementById('w-guide').innerText = welcome.guide;
+                    document.getElementById('w-enter').innerText = welcome.enter;
+                    card.style.opacity = '1'; // 淡入
+                }, 300);
+            }
+        }
+
+        // 點擊語言按鈕
+        function selectWelcomeLang(lang, btnElement) {
+            updateContent(lang);
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            if (welcomeAudio) {
+                welcomeAudio.pause();
+                welcomeAudio.currentTime = 0;
+            }
+
+            if (audioMap[lang]) {
+                welcomeAudio.src = audioMap[lang];
+                const playPromise = welcomeAudio.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(error => {
+                        console.log("語音播放受限:", error);
+                    });
+                }
+            }
+        }
+
+        // 點擊「進入導讀」跳轉
+        function enterMainHub() {
+            if (welcomeAudio) {
+                welcomeAudio.pause();
+                welcomeAudio.currentTime = 0;
+            }
+
+            // 注意：這裡連結的檔名必須與下方的檔案二檔名完全一致
+            const targetFilename = '臻萃研 EssZenbio 科研解析13_2.html';
+            const targetUrl = targetFilename + '?lang=' + encodeURIComponent(currentLang);
+
+            try {
+                if (window.self !== window.top && window.location.href.startsWith('blob:')) {
+                    document.getElementById('langParamDisplay').innerText = '?lang=' + currentLang;
+                    document.getElementById('previewAlert').classList.add('show');
+                } else {
+                    window.location.href = targetUrl;
+                }
+            } catch (e) {
+                console.error("跳轉失敗:", e);
+                document.getElementById('langParamDisplay').innerText = '?lang=' + currentLang;
+                document.getElementById('previewAlert').classList.add('show');
+            }
+        }
+
+        function closeAlert() {
+            document.getElementById('previewAlert').classList.remove('show');
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            updateContent(currentLang);
+        });
+
+    </script>
+</body>
+</html>
