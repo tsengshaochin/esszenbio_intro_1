@@ -1424,13 +1424,13 @@
         function returnHome(event) {
             event.preventDefault();
             const currentLang = document.documentElement.lang || 'zh-TW';
-            const targetUrl = encodeURI('臻萃研 EssZenbio 迎賓主頁.html') + '?lang=' + encodeURIComponent(currentLang);
+            const targetUrl = encodeURI('index.html') + '?lang=' + encodeURIComponent(currentLang);
             
             try {
                 window.location.href = targetUrl;
             } catch (e) {
                 console.error("跳轉失敗 (可能在沙盒環境):", e);
-                alert("目前為預覽模式，請手動切換至「臻萃研 EssZenbio 迎賓主頁.html」");
+                alert("目前為預覽模式，請手動切換至「index.html」");
             }
         }
 
